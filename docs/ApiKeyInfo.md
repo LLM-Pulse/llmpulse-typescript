@@ -15,6 +15,7 @@ Name | Type
 `createdAt` | Date
 `lastUsedAt` | Date
 `revokedAt` | Date
+`expiresAt` | Date
 
 ## Example
 
@@ -32,6 +33,7 @@ const example = {
   "createdAt": null,
   "lastUsedAt": null,
   "revokedAt": null,
+  "expiresAt": null,
 } satisfies ApiKeyInfo
 
 console.log(example)

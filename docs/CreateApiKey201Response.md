@@ -15,6 +15,7 @@ Name | Type
 `createdAt` | Date
 `lastUsedAt` | Date
 `revokedAt` | Date
+`expiresAt` | Date
 `token` | string
 `requestId` | string
 
@@ -34,6 +35,7 @@ const example = {
   "createdAt": null,
   "lastUsedAt": null,
   "revokedAt": null,
+  "expiresAt": null,
   "token": null,
   "requestId": null,
 } satisfies CreateApiKey201Response

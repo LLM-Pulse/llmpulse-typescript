@@ -11,6 +11,7 @@ Name | Type
 `trackingFrequency` | string
 `role` | string
 `apiKeyProjectIds` | Array&lt;number&gt;
+`apiKeyExpiresAt` | Date
 `subscription` | [GetAccount200ResponseSubscription](GetAccount200ResponseSubscription.md)
 `limits` | [GetAccount200ResponseLimits](GetAccount200ResponseLimits.md)
 `rateLimits` | [GetAccount200ResponseRateLimits](GetAccount200ResponseRateLimits.md)
@@ -28,6 +29,7 @@ const example = {
   "trackingFrequency": null,
   "role": null,
   "apiKeyProjectIds": null,
+  "apiKeyExpiresAt": null,
   "subscription": null,
   "limits": null,
   "rateLimits": null,
