@@ -13,6 +13,10 @@ Name | Type
 `tags` | [Array&lt;TagRef&gt;](TagRef.md)
 `countryCode` | string
 `languageCode` | string
+`location` | [TrackingLocation](TrackingLocation.md)
+`locationId` | number
+`locationLabel` | string
+`locationKind` | string
 `promptType` | string
 `brandKind` | string
 `lastExecutedAt` | Date
@@ -34,6 +38,10 @@ const example = {
   "tags": null,
   "countryCode": null,
   "languageCode": null,
+  "location": null,
+  "locationId": null,
+  "locationLabel": null,
+  "locationKind": null,
   "promptType": null,
   "brandKind": null,
   "lastExecutedAt": null,

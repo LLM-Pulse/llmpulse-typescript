@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `countryCode` | string
 `languageCode` | string
+`location` | [TrackingLocation](TrackingLocation.md)
 
 ## Example
 
@@ -18,6 +19,7 @@ import type { AnswerDetailsLocale } from '@llmpulse/sdk'
 const example = {
   "countryCode": null,
   "languageCode": null,
+  "location": null,
 } satisfies AnswerDetailsLocale
 
 console.log(example)

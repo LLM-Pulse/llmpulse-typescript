@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `projectId` | number
 `enabled` | boolean
+`factSheet` | [FactCheckSheetRef](FactCheckSheetRef.md)
 `from` | Date
 `to` | Date
 `model` | string
@@ -36,6 +37,7 @@ import type { FactCheckSummaryResponse } from '@llmpulse/sdk'
 const example = {
   "projectId": null,
   "enabled": null,
+  "factSheet": null,
   "from": null,
   "to": null,
   "model": null,

@@ -11,6 +11,7 @@ Name | Type
 `to` | Date
 `granularity` | string
 `countryCode` | string
+`locationId` | string
 `languageCode` | string
 `collectionId` | string
 `promptType` | string
@@ -31,6 +32,7 @@ const example = {
   "to": null,
   "granularity": null,
   "countryCode": null,
+  "locationId": null,
   "languageCode": null,
   "collectionId": null,
   "promptType": null,

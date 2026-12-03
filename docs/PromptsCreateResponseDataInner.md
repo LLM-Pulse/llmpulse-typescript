@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `id` | number
 `rawInput` | string
+`locationId` | number
 `status` | string
 
 ## Example
@@ -19,6 +20,7 @@ import type { PromptsCreateResponseDataInner } from '@llmpulse/sdk'
 const example = {
   "id": null,
   "rawInput": null,
+  "locationId": null,
   "status": null,
 } satisfies PromptsCreateResponseDataInner
 

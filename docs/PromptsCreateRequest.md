@@ -10,6 +10,8 @@ Name | Type
 `prompts` | Array&lt;string&gt;
 `countryCode` | string
 `languageCode` | string
+`locationIds` | Array&lt;number&gt;
+`includeCountry` | boolean
 
 ## Example
 
@@ -22,6 +24,8 @@ const example = {
   "prompts": null,
   "countryCode": null,
   "languageCode": null,
+  "locationIds": null,
+  "includeCountry": null,
 } satisfies PromptsCreateRequest
 
 console.log(example)

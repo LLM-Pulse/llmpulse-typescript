@@ -1,4 +1,4 @@
-# @llmpulse/sdk@1.110.0
+# @llmpulse/sdk@1.112.1
 
 A TypeScript SDK client for the api.llmpulse.ai API.
 
@@ -111,6 +111,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 *FactCheckApi* | [**getFactCheckSummary**](docs/FactCheckApi.md#getfactchecksummary) | **GET** /fact_check/summary | Fact Check summary (Scale plan or above)
 *FactCheckApi* | [**listFactCheckFacts**](docs/FactCheckApi.md#listfactcheckfacts) | **GET** /fact_check/facts | List Fact Check facts (Scale plan or above)
 *FactCheckApi* | [**listFactCheckFindings**](docs/FactCheckApi.md#listfactcheckfindings) | **GET** /fact_check/findings | List Fact Check findings (Scale plan or above)
+*FactCheckApi* | [**listFactCheckSheets**](docs/FactCheckApi.md#listfactchecksheets) | **GET** /fact_check/sheets | List Fact Check fact sheets (Scale plan or above)
 *GEOAuditsApi* | [**compareGeoAuditRuns**](docs/GEOAuditsApi.md#comparegeoauditruns) | **GET** /geo_audits/{id}/comparison | Compare two GEO audit runs
 *GEOAuditsApi* | [**createGeoAudits**](docs/GEOAuditsApi.md#creategeoaudits) | **POST** /geo_audits | Create GEO audits
 *GEOAuditsApi* | [**deleteGeoAudit**](docs/GEOAuditsApi.md#deletegeoaudit) | **DELETE** /geo_audits/{id} | Delete (archive) a GEO audit
@@ -133,12 +134,18 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 *GEOWriterApi* | [**sendIntelligenceTaskToCms**](docs/GEOWriterApi.md#sendintelligencetasktocms) | **POST** /intelligence_tasks/{id}/send_to_cms | Send a GEO Writer task to WordPress as a draft
 *GEOWriterApi* | [**updateIntelligenceTaskContent**](docs/GEOWriterApi.md#updateintelligencetaskcontent) | **PATCH** /intelligence_tasks/{id} | Edit GEO Writer task content
 *HealthApi* | [**ping**](docs/HealthApi.md#ping) | **GET** /ping | Health check
+*LocationsApi* | [**createLocation**](docs/LocationsApi.md#createlocation) | **POST** /locations | Create a location
+*LocationsApi* | [**deleteLocation**](docs/LocationsApi.md#deletelocation) | **DELETE** /locations/{id} | Delete a location
+*LocationsApi* | [**findLocation**](docs/LocationsApi.md#findlocation) | **GET** /locations/lookup | Look up candidate locations
+*LocationsApi* | [**listLocations**](docs/LocationsApi.md#listlocations) | **GET** /dimensions/locations | List locations
+*LocationsApi* | [**updateLocation**](docs/LocationsApi.md#updatelocation) | **PATCH** /locations/{id} | Rename a location
 *MentionsCitationsApi* | [**listAllCitations**](docs/MentionsCitationsApi.md#listallcitations) | **GET** /dimensions/all_citations | List all citations (brand + competitor)
 *MentionsCitationsApi* | [**listAllMentions**](docs/MentionsCitationsApi.md#listallmentions) | **GET** /dimensions/all_mentions | List all mentions (brand + competitor)
 *MentionsCitationsApi* | [**listCitations**](docs/MentionsCitationsApi.md#listcitations) | **GET** /dimensions/citations | List brand citations
 *MentionsCitationsApi* | [**listCompetitorCitations**](docs/MentionsCitationsApi.md#listcompetitorcitations) | **GET** /dimensions/competitor_citations | List competitor citations
 *MentionsCitationsApi* | [**listCompetitorMentions**](docs/MentionsCitationsApi.md#listcompetitormentions) | **GET** /dimensions/competitor_mentions | List competitor mentions
 *MentionsCitationsApi* | [**listMentions**](docs/MentionsCitationsApi.md#listmentions) | **GET** /dimensions/mentions | List brand mentions
+*MetricsApi* | [**getLocationMetrics**](docs/MetricsApi.md#getlocationmetrics) | **GET** /metrics/locations | Per-location visibility metrics
 *MetricsApi* | [**getPromptSummary**](docs/MetricsApi.md#getpromptsummary) | **GET** /metrics/prompt_summary | Per-prompt metrics summary
 *MetricsApi* | [**getShareOfVoice**](docs/MetricsApi.md#getshareofvoice) | **GET** /metrics/sov | Share of Voice
 *MetricsApi* | [**getSummary**](docs/MetricsApi.md#getsummary) | **GET** /metrics/summary | Aggregated metrics summary
@@ -425,6 +432,10 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [FactCheckFindingsResponseFilters](docs/FactCheckFindingsResponseFilters.md)
 - [FactCheckFixWindow](docs/FactCheckFixWindow.md)
 - [FactCheckSeriesPoint](docs/FactCheckSeriesPoint.md)
+- [FactCheckSheet](docs/FactCheckSheet.md)
+- [FactCheckSheetCollection](docs/FactCheckSheetCollection.md)
+- [FactCheckSheetRef](docs/FactCheckSheetRef.md)
+- [FactCheckSheetsResponse](docs/FactCheckSheetsResponse.md)
 - [FactCheckSummaryResponse](docs/FactCheckSummaryResponse.md)
 - [FactCheckSummaryResponseFindings](docs/FactCheckSummaryResponseFindings.md)
 - [FactCheckSummaryResponseFirstCheck](docs/FactCheckSummaryResponseFirstCheck.md)
@@ -478,6 +489,19 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [LocalBusinessesResponse](docs/LocalBusinessesResponse.md)
 - [LocalBusinessesTotals](docs/LocalBusinessesTotals.md)
 - [LocalesResponse](docs/LocalesResponse.md)
+- [LocationCreateRequest](docs/LocationCreateRequest.md)
+- [LocationDeleteResponse](docs/LocationDeleteResponse.md)
+- [LocationLookupResponse](docs/LocationLookupResponse.md)
+- [LocationMetricsByModel](docs/LocationMetricsByModel.md)
+- [LocationMetricsItem](docs/LocationMetricsItem.md)
+- [LocationMetricsKpiHighlight](docs/LocationMetricsKpiHighlight.md)
+- [LocationMetricsKpis](docs/LocationMetricsKpis.md)
+- [LocationMetricsLeader](docs/LocationMetricsLeader.md)
+- [LocationMetricsLocation](docs/LocationMetricsLocation.md)
+- [LocationMetricsResponse](docs/LocationMetricsResponse.md)
+- [LocationResponse](docs/LocationResponse.md)
+- [LocationUpdateRequest](docs/LocationUpdateRequest.md)
+- [LocationsListResponse](docs/LocationsListResponse.md)
 - [MentionRecord](docs/MentionRecord.md)
 - [MentionsResponse](docs/MentionsResponse.md)
 - [MetricsFiltersEcho](docs/MetricsFiltersEcho.md)
@@ -678,6 +702,9 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [TimeseriesSeries](docs/TimeseriesSeries.md)
 - [TopSourcesResponse](docs/TopSourcesResponse.md)
 - [TopSourcesResponseDataInner](docs/TopSourcesResponseDataInner.md)
+- [TrackingLocation](docs/TrackingLocation.md)
+- [TrackingLocationCandidate](docs/TrackingLocationCandidate.md)
+- [TrackingLocationListItem](docs/TrackingLocationListItem.md)
 - [TrustpilotReplies](docs/TrustpilotReplies.md)
 - [UpdateAnnotationRequest](docs/UpdateAnnotationRequest.md)
 - [UpdateCollectionRequest](docs/UpdateCollectionRequest.md)
@@ -727,8 +754,8 @@ This TypeScript SDK client supports the [Fetch API](https://fetch.spec.whatwg.or
 and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.110.0`
-- Package version: `1.110.0`
+- API version: `1.112.1`
+- Package version: `1.112.1`
 - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

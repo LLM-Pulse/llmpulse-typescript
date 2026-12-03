@@ -9,6 +9,7 @@ Name | Type
 `prompt` | string
 `countryCode` | string
 `languageCode` | string
+`locationId` | number
 `tags` | Array&lt;string&gt;
 
 ## Example
@@ -21,6 +22,7 @@ const example = {
   "prompt": null,
   "countryCode": null,
   "languageCode": null,
+  "locationId": null,
   "tags": null,
 } satisfies PromptsImportRequestRowsInner
 

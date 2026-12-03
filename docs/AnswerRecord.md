@@ -10,6 +10,9 @@ Name | Type
 `id` | number
 `promptId` | number
 `promptText` | string
+`locationId` | number
+`locationLabel` | string
+`locationKind` | string
 `model` | string
 `executedAt` | Date
 `durationMs` | number
@@ -33,6 +36,9 @@ const example = {
   "id": null,
   "promptId": null,
   "promptText": null,
+  "locationId": null,
+  "locationLabel": null,
+  "locationKind": null,
   "model": null,
   "executedAt": null,
   "durationMs": null,

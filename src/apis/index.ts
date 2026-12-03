@@ -14,6 +14,7 @@ export * from './FactCheckApi';
 export * from './GEOAuditsApi';
 export * from './GEOWriterApi';
 export * from './HealthApi';
+export * from './LocationsApi';
 export * from './MentionsCitationsApi';
 export * from './MetricsApi';
 export * from './OwnedMediaCommunitiesApi';

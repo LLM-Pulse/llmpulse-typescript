@@ -10,6 +10,7 @@ Name | Type
 `model` | string
 `collectionId` | string
 `countryCode` | string
+`locationId` | string
 `languageCode` | string
 `prompt` | number
 `brandKind` | string
@@ -26,6 +27,7 @@ const example = {
   "model": null,
   "collectionId": null,
   "countryCode": null,
+  "locationId": null,
   "languageCode": null,
   "prompt": null,
   "brandKind": null,

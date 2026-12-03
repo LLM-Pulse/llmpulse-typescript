@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `projectId` | number
 `enabled` | boolean
+`factSheet` | [FactCheckSheetRef](FactCheckSheetRef.md)
 `filters` | [FactCheckFactsResponseFilters](FactCheckFactsResponseFilters.md)
 `maxFacts` | number
 `factsStatus` | string
@@ -25,6 +26,7 @@ import type { FactCheckFactsResponse } from '@llmpulse/sdk'
 const example = {
   "projectId": null,
   "enabled": null,
+  "factSheet": null,
   "filters": null,
   "maxFacts": null,
   "factsStatus": null,

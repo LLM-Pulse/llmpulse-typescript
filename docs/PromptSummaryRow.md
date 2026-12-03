@@ -20,6 +20,10 @@ Name | Type
 `appUrl` | string
 `countryCode` | string
 `languageCode` | string
+`location` | [TrackingLocation](TrackingLocation.md)
+`locationId` | number
+`locationLabel` | string
+`locationKind` | string
 `promptType` | string
 `brandKind` | string
 `tags` | [Array&lt;TagRef&gt;](TagRef.md)
@@ -52,6 +56,10 @@ const example = {
   "appUrl": null,
   "countryCode": null,
   "languageCode": null,
+  "location": null,
+  "locationId": null,
+  "locationLabel": null,
+  "locationKind": null,
   "promptType": null,
   "brandKind": null,
   "tags": null,

@@ -14,6 +14,7 @@ Name | Type
 `prompt` | number
 `brandKind` | string
 `countryCode` | string
+`locationId` | string
 `languageCode` | string
 `from` | string
 `to` | string
@@ -37,6 +38,7 @@ const example = {
   "prompt": null,
   "brandKind": null,
   "countryCode": null,
+  "locationId": null,
   "languageCode": null,
   "from": null,
   "to": null,

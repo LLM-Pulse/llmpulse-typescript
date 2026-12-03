@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `model` | string
 `countryCode` | string
+`locationId` | string
 `languageCode` | string
 `collectionId` | string
 `promptType` | string
@@ -23,6 +24,7 @@ import type { AiModelDeclinedAnswersResponseFilters } from '@llmpulse/sdk'
 const example = {
   "model": null,
   "countryCode": null,
+  "locationId": null,
   "languageCode": null,
   "collectionId": null,
   "promptType": null,

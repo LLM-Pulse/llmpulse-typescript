@@ -14,6 +14,7 @@ Name | Type
 `status` | string
 `fixedAt` | Date
 `projectId` | number
+`factSheet` | [FactCheckSheetRef](FactCheckSheetRef.md)
 `from` | Date
 `to` | Date
 `explanation` | string
@@ -51,6 +52,7 @@ const example = {
   "status": null,
   "fixedAt": null,
   "projectId": null,
+  "factSheet": null,
   "from": null,
   "to": null,
   "explanation": null,

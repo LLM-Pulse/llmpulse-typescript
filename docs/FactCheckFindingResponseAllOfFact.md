@@ -11,6 +11,7 @@ Name | Type
 `statement` | string
 `topic` | string
 `status` | string
+`period` | string
 `origin` | string
 `team` | boolean
 `sourceUrl` | string
@@ -29,6 +30,7 @@ const example = {
   "statement": null,
   "topic": null,
   "status": null,
+  "period": null,
   "origin": null,
   "team": null,
   "sourceUrl": null,

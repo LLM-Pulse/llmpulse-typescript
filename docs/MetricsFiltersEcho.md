@@ -14,6 +14,7 @@ Name | Type
 `collectionIds` | Array&lt;number&gt;
 `domains` | Array&lt;string&gt;
 `countryCode` | string
+`locationId` | string
 `languageCode` | string
 `prompt` | number
 `promptType` | string
@@ -36,6 +37,7 @@ const example = {
   "collectionIds": null,
   "domains": null,
   "countryCode": null,
+  "locationId": null,
   "languageCode": null,
   "prompt": null,
   "promptType": null,
