@@ -10,6 +10,7 @@ export * from './BingWebmasterToolsApi';
 export * from './CollectionsTagsApi';
 export * from './CompetitorsApi';
 export * from './CustomReportsApi';
+export * from './FactCheckApi';
 export * from './GEOAuditsApi';
 export * from './GEOWriterApi';
 export * from './HealthApi';
