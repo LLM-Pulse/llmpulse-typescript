@@ -18,7 +18,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 Create a location
 
-Saves a city as a tracking location in a project from either a city name query or explicit coordinates. kind is optional and only accepts city for now. When a query matches several ambiguous places, returns 422 ERR_LOCATION_AMBIGUOUS with the candidates list in error.meta.candidates. Coordinates, kind and country_code are fixed after creation. Requires a read_write API key. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+Saves a city as a tracking location in a project from either a city name query or explicit coordinates. kind is optional and only accepts city for now. When a query matches several ambiguous places, returns 422 ERR_LOCATION_AMBIGUOUS with the candidates list in error.meta.candidates. Coordinates, kind and country_code are fixed after creation. Requires a read_write API key. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 
@@ -93,7 +93,7 @@ example().catch(console.error);
 
 Delete a location
 
-Discards a saved tracking location from a project. When tracked prompts still belong to the location, returns 409 ERR_LOCATION_IN_USE with error.meta.prompts_count unless delete_prompts&#x3D;true is passed to delete those prompts first. Requires a read_write API key. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+Discards a saved tracking location from a project. When tracked prompts still belong to the location, returns 409 ERR_LOCATION_IN_USE with error.meta.prompts_count unless delete_prompts&#x3D;true is passed to delete those prompts first. Requires a read_write API key. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 
@@ -175,7 +175,7 @@ example().catch(console.error);
 
 Look up candidate locations
 
-Searches for candidate cities matching a query string and returns up to six normalized candidates in the canonical location format without saving them. Pass an optional country_code to narrow matches to one supported country. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+Searches for candidate cities matching a query string and returns up to six normalized candidates in the canonical location format without saving them. Pass an optional country_code to narrow matches to one supported country. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 
@@ -256,7 +256,7 @@ example().catch(console.error);
 
 List locations
 
-Lists the saved tracking locations for a project, optionally narrowed by country_code, together with each location\&#39;s tracked prompt count. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+Lists the saved tracking locations for a project, optionally narrowed by country_code, together with each location\&#39;s tracked prompt count. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 
@@ -337,7 +337,7 @@ example().catch(console.error);
 
 Rename a location
 
-Renames a saved tracking location. Only label can be changed; coordinates, kind and country_code remain fixed after creation. Requires a read_write API key. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+Renames a saved tracking location. Only label can be changed; coordinates, kind and country_code remain fixed after creation. Requires a read_write API key. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 
