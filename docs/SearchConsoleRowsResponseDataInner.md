@@ -12,6 +12,7 @@ Name | Type
 `page` | string
 `query` | string
 `searchAppearance` | string
+`brandedClassification` | string
 `impressions` | number
 `clicks` | number
 `ctr` | number
@@ -31,6 +32,7 @@ const example = {
   "page": null,
   "query": null,
   "searchAppearance": null,
+  "brandedClassification": null,
   "impressions": null,
   "clicks": null,
   "ctr": null,

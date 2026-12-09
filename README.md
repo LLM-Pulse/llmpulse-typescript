@@ -1,4 +1,4 @@
-# @llmpulse/sdk@1.116.0
+# @llmpulse/sdk@1.117.0
 
 A TypeScript SDK client for the api.llmpulse.ai API.
 
@@ -190,6 +190,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 *ReputationStudiesApi* | [**getStudyReport**](docs/ReputationStudiesApi.md#getstudyreport) | **GET** /studies/{id}/reports/{report_id} | Get custom study report scores
 *ReputationStudiesApi* | [**listReputationReports**](docs/ReputationStudiesApi.md#listreputationreports) | **GET** /reputation/reports | List reputation reports
 *ReputationStudiesApi* | [**listStudies**](docs/ReputationStudiesApi.md#liststudies) | **GET** /studies | List custom AI studies
+*SearchConsoleApi* | [**getSearchConsoleAiComparison**](docs/SearchConsoleApi.md#getsearchconsoleaicomparison) | **GET** /search_console/ai_comparison | Search Console Generative AI vs Classic comparison (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleAiVisibilityGaps**](docs/SearchConsoleApi.md#getsearchconsoleaivisibilitygaps) | **GET** /search_console/ai_visibility_gaps | Search Console queries vs AI tracking (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleBrandSplit**](docs/SearchConsoleApi.md#getsearchconsolebrandsplit) | **GET** /search_console/brand_split | Search Console branded vs non-branded split (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleCannibalization**](docs/SearchConsoleApi.md#getsearchconsolecannibalization) | **GET** /search_console/cannibalization | Search Console keyword cannibalization (Growth+)
@@ -198,9 +199,11 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 *SearchConsoleApi* | [**getSearchConsolePages**](docs/SearchConsoleApi.md#getsearchconsolepages) | **GET** /search_console/pages | Top Search Console pages (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleQueries**](docs/SearchConsoleApi.md#getsearchconsolequeries) | **GET** /search_console/queries | Top Search Console queries (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleRows**](docs/SearchConsoleApi.md#getsearchconsolerows) | **GET** /search_console/rows | Search Console rows by several dimensions (Growth+)
+*SearchConsoleApi* | [**getSearchConsoleSchema**](docs/SearchConsoleApi.md#getsearchconsoleschema) | **GET** /search_console/schema | Search Console live query format (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleSummary**](docs/SearchConsoleApi.md#getsearchconsolesummary) | **GET** /search_console/summary | Search Console summary (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleTimeseries**](docs/SearchConsoleApi.md#getsearchconsoletimeseries) | **GET** /search_console/timeseries | Search Console time series (Growth+)
 *SearchConsoleApi* | [**listSearchConsoleProperties**](docs/SearchConsoleApi.md#listsearchconsoleproperties) | **GET** /search_console/properties | List Search Console properties (Growth+)
+*SearchConsoleApi* | [**querySearchConsole**](docs/SearchConsoleApi.md#querysearchconsoleoperation) | **POST** /search_console/query | Live native Search Console query (Growth+)
 *SentimentsApi* | [**getSentimentTags**](docs/SentimentsApi.md#getsentimenttags) | **GET** /reports/sentiment/tags | Sentiment by tag (Growth plan or above)
 *SentimentsApi* | [**getSentimentTopics**](docs/SentimentsApi.md#getsentimenttopics) | **GET** /reports/sentiment/topics | Sentiment by topic (Growth plan or above)
 *SentimentsApi* | [**listSentimentCategories**](docs/SentimentsApi.md#listsentimentcategories) | **GET** /dimensions/sentiments | List sentiment categories (Growth plan or above)
@@ -588,6 +591,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [PromptsResponse](docs/PromptsResponse.md)
 - [QueryFanOutRow](docs/QueryFanOutRow.md)
 - [QueryFanOutsResponse](docs/QueryFanOutsResponse.md)
+- [QuerySearchConsoleRequest](docs/QuerySearchConsoleRequest.md)
 - [QueryWebAnalyticsRequest](docs/QueryWebAnalyticsRequest.md)
 - [RecommendationDetailResponse](docs/RecommendationDetailResponse.md)
 - [RecommendationDetailResponseItemCounts](docs/RecommendationDetailResponseItemCounts.md)
@@ -614,6 +618,16 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [RevokeTeamInvitation200Response](docs/RevokeTeamInvitation200Response.md)
 - [SampleWebhookPayloads200Response](docs/SampleWebhookPayloads200Response.md)
 - [SampleWebhookPayloads200ResponseDataInner](docs/SampleWebhookPayloads200ResponseDataInner.md)
+- [SearchConsoleAiComparisonPageRow](docs/SearchConsoleAiComparisonPageRow.md)
+- [SearchConsoleAiComparisonResponse](docs/SearchConsoleAiComparisonResponse.md)
+- [SearchConsoleAiComparisonResponsePageCoverage](docs/SearchConsoleAiComparisonResponsePageCoverage.md)
+- [SearchConsoleAiComparisonResponsePrevious](docs/SearchConsoleAiComparisonResponsePrevious.md)
+- [SearchConsoleAiComparisonResponsePreviousDeltas](docs/SearchConsoleAiComparisonResponsePreviousDeltas.md)
+- [SearchConsoleAiComparisonResponseTotals](docs/SearchConsoleAiComparisonResponseTotals.md)
+- [SearchConsoleAiComparisonSection](docs/SearchConsoleAiComparisonSection.md)
+- [SearchConsoleAiComparisonSlice](docs/SearchConsoleAiComparisonSlice.md)
+- [SearchConsoleAiMetrics](docs/SearchConsoleAiMetrics.md)
+- [SearchConsoleAiShare](docs/SearchConsoleAiShare.md)
 - [SearchConsoleAiVisibilityGapsResponse](docs/SearchConsoleAiVisibilityGapsResponse.md)
 - [SearchConsoleAiVisibilityGapsResponseDataInner](docs/SearchConsoleAiVisibilityGapsResponseDataInner.md)
 - [SearchConsoleBrandSplitResponse](docs/SearchConsoleBrandSplitResponse.md)
@@ -634,8 +648,16 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [SearchConsolePropertiesResponseDataInner](docs/SearchConsolePropertiesResponseDataInner.md)
 - [SearchConsoleProperty](docs/SearchConsoleProperty.md)
 - [SearchConsolePropertyError](docs/SearchConsolePropertyError.md)
+- [SearchConsoleQueryResponse](docs/SearchConsoleQueryResponse.md)
+- [SearchConsoleQueryResponseColumnsInner](docs/SearchConsoleQueryResponseColumnsInner.md)
+- [SearchConsoleQueryResponseMetadata](docs/SearchConsoleQueryResponseMetadata.md)
+- [SearchConsoleQueryResponseProperty](docs/SearchConsoleQueryResponseProperty.md)
+- [SearchConsoleQueryResponseRowsInner](docs/SearchConsoleQueryResponseRowsInner.md)
 - [SearchConsoleRowsResponse](docs/SearchConsoleRowsResponse.md)
 - [SearchConsoleRowsResponseDataInner](docs/SearchConsoleRowsResponseDataInner.md)
+- [SearchConsoleSchemaResponse](docs/SearchConsoleSchemaResponse.md)
+- [SearchConsoleSchemaResponseExamplesInner](docs/SearchConsoleSchemaResponseExamplesInner.md)
+- [SearchConsoleSchemaResponsePropertiesInner](docs/SearchConsoleSchemaResponsePropertiesInner.md)
 - [SearchConsoleSummaryResponse](docs/SearchConsoleSummaryResponse.md)
 - [SearchConsoleSummaryResponseBreakdownInner](docs/SearchConsoleSummaryResponseBreakdownInner.md)
 - [SearchConsoleTimeseriesResponse](docs/SearchConsoleTimeseriesResponse.md)
@@ -753,8 +775,8 @@ This TypeScript SDK client supports the [Fetch API](https://fetch.spec.whatwg.or
 and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.116.0`
-- Package version: `1.116.0`
+- API version: `1.117.0`
+- Package version: `1.117.0`
 - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

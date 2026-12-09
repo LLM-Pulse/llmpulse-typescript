@@ -10,6 +10,8 @@ Name | Type
 `name` | string
 `primary` | boolean
 `type` | string
+`platform` | string
+`handle` | string
 `status` | string
 `lastSyncedAt` | Date
 
@@ -24,6 +26,8 @@ const example = {
   "name": null,
   "primary": null,
   "type": null,
+  "platform": null,
+  "handle": null,
   "status": null,
   "lastSyncedAt": null,
 } satisfies SearchConsolePropertiesResponseDataInner
