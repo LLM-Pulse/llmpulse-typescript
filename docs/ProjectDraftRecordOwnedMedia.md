@@ -11,6 +11,8 @@ Name | Type
 `instagramProfileUrl` | string
 `facebookPageUrl` | string
 `tiktokProfileUrl` | string
+`xProfileUrl` | string
+`threadsProfileUrl` | string
 `appStoreUrl` | string
 `googlePlayUrl` | string
 
@@ -25,6 +27,8 @@ const example = {
   "instagramProfileUrl": null,
   "facebookPageUrl": null,
   "tiktokProfileUrl": null,
+  "xProfileUrl": null,
+  "threadsProfileUrl": null,
   "appStoreUrl": null,
   "googlePlayUrl": null,
 } satisfies ProjectDraftRecordOwnedMedia

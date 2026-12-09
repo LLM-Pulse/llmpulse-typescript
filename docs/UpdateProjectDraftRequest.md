@@ -21,6 +21,7 @@ Name | Type
 `tiktokProfileUrl` | string
 `appStoreUrl` | string
 `googlePlayUrl` | string
+`ownedMedia` | [UpdateProjectDraftRequestOwnedMedia](UpdateProjectDraftRequestOwnedMedia.md)
 `suggest` | boolean
 
 ## Example
@@ -45,6 +46,7 @@ const example = {
   "tiktokProfileUrl": null,
   "appStoreUrl": null,
   "googlePlayUrl": null,
+  "ownedMedia": null,
   "suggest": null,
 } satisfies UpdateProjectDraftRequest
 

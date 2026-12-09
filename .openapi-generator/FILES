@@ -357,7 +357,6 @@ docs/PromptsApi.md
 docs/PromptsCreateRequest.md
 docs/PromptsCreateResponse.md
 docs/PromptsCreateResponseDataInner.md
-docs/PromptsImportFileResponse.md
 docs/PromptsImportRequest.md
 docs/PromptsImportRequestRowsInner.md
 docs/PromptsImportResponse.md
@@ -495,6 +494,7 @@ docs/UpdateCollectionRequest.md
 docs/UpdateCompetitorRequest.md
 docs/UpdateOwnedMediaProfilesRequest.md
 docs/UpdateProjectDraftRequest.md
+docs/UpdateProjectDraftRequestOwnedMedia.md
 docs/UpdateProjectRequest.md
 docs/UpdatePromptRequest.md
 docs/UpdateRecommendationItemRequest.md
@@ -890,7 +890,6 @@ src/models/PromptTagsRemoveResponse.ts
 src/models/PromptsCreateRequest.ts
 src/models/PromptsCreateResponse.ts
 src/models/PromptsCreateResponseDataInner.ts
-src/models/PromptsImportFileResponse.ts
 src/models/PromptsImportRequest.ts
 src/models/PromptsImportRequestRowsInner.ts
 src/models/PromptsImportResponse.ts
@@ -1019,6 +1018,7 @@ src/models/UpdateCollectionRequest.ts
 src/models/UpdateCompetitorRequest.ts
 src/models/UpdateOwnedMediaProfilesRequest.ts
 src/models/UpdateProjectDraftRequest.ts
+src/models/UpdateProjectDraftRequestOwnedMedia.ts
 src/models/UpdateProjectRequest.ts
 src/models/UpdatePromptRequest.ts
 src/models/UpdateRecommendationItemRequest.ts

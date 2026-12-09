@@ -13,12 +13,16 @@ Name | Type
 `facebookPageUrl` | string
 `tiktokProfileUrl` | string
 `linkedinCompanyUrl` | string
+`xProfileUrl` | string
+`threadsProfileUrl` | string
 `youtubeExtraProfileUrls` | Array&lt;string&gt;
 `mobileAppsExtraProfileUrls` | Array&lt;string&gt;
 `instagramExtraProfileUrls` | Array&lt;string&gt;
 `facebookExtraProfileUrls` | Array&lt;string&gt;
 `tiktokExtraProfileUrls` | Array&lt;string&gt;
 `linkedinExtraProfileUrls` | Array&lt;string&gt;
+`xExtraProfileUrls` | Array&lt;string&gt;
+`threadsExtraProfileUrls` | Array&lt;string&gt;
 `redditSubreddits` | Array&lt;string&gt;
 `redditUsernames` | Array&lt;string&gt;
 
@@ -36,12 +40,16 @@ const example = {
   "facebookPageUrl": null,
   "tiktokProfileUrl": null,
   "linkedinCompanyUrl": null,
+  "xProfileUrl": null,
+  "threadsProfileUrl": null,
   "youtubeExtraProfileUrls": null,
   "mobileAppsExtraProfileUrls": null,
   "instagramExtraProfileUrls": null,
   "facebookExtraProfileUrls": null,
   "tiktokExtraProfileUrls": null,
   "linkedinExtraProfileUrls": null,
+  "xExtraProfileUrls": null,
+  "threadsExtraProfileUrls": null,
   "redditSubreddits": null,
   "redditUsernames": null,
 } satisfies UpdateOwnedMediaProfilesRequest
