@@ -163,6 +163,10 @@ docs/CreateApiKey201Response.md
 docs/CreateApiKeyRequest.md
 docs/CreateCollectionRequest.md
 docs/CreateCompetitorRequest.md
+docs/CreateOnDemandBatchRequest.md
+docs/CreateOnDemandBatchRequestBrand.md
+docs/CreateOnDemandBatchRequestCompetitorsInner.md
+docs/CreateOnDemandBatchRequestLocation.md
 docs/CreateProjectDraftRequest.md
 docs/CreateReputationReportRequest.md
 docs/CreateTeamInvitation201Response.md
@@ -235,6 +239,10 @@ docs/GetAccount200Response.md
 docs/GetAccount200ResponseLimits.md
 docs/GetAccount200ResponseRateLimits.md
 docs/GetAccount200ResponseSubscription.md
+docs/GetOnDemandBatch200Response.md
+docs/GetOnDemandBatchResults200Response.md
+docs/GetOnDemandCredits200Response.md
+docs/GetOnDemandCredits200ResponseModelsInner.md
 docs/HealthApi.md
 docs/IntelligenceTask.md
 docs/IntelligenceTaskCreateRequest.md
@@ -247,6 +255,7 @@ docs/IntelligenceTasksResponse.md
 docs/LaunchRecommendationsRequest.md
 docs/ListApiKeys200Response.md
 docs/ListCompetitors200Response.md
+docs/ListOnDemandBatches200Response.md
 docs/ListProjects200Response.md
 docs/ListTeamInvitations200Response.md
 docs/ListTeamMembers200Response.md
@@ -278,6 +287,10 @@ docs/MentionsResponse.md
 docs/MetricsApi.md
 docs/MetricsFiltersEcho.md
 docs/ModelsResponse.md
+docs/OnDemandAPIApi.md
+docs/OnDemandBatch.md
+docs/OnDemandBatchCreated.md
+docs/OnDemandItem.md
 docs/OwnedMediaAgeBucketShare.md
 docs/OwnedMediaCitedItem.md
 docs/OwnedMediaCitedItemStats.md
@@ -559,6 +572,7 @@ src/apis/HealthApi.ts
 src/apis/LocationsApi.ts
 src/apis/MentionsCitationsApi.ts
 src/apis/MetricsApi.ts
+src/apis/OnDemandAPIApi.ts
 src/apis/OwnedMediaCommunitiesApi.ts
 src/apis/ProjectsApi.ts
 src/apis/PromptsApi.ts
@@ -726,6 +740,10 @@ src/models/CreateApiKey201Response.ts
 src/models/CreateApiKeyRequest.ts
 src/models/CreateCollectionRequest.ts
 src/models/CreateCompetitorRequest.ts
+src/models/CreateOnDemandBatchRequest.ts
+src/models/CreateOnDemandBatchRequestBrand.ts
+src/models/CreateOnDemandBatchRequestCompetitorsInner.ts
+src/models/CreateOnDemandBatchRequestLocation.ts
 src/models/CreateProjectDraftRequest.ts
 src/models/CreateReputationReportRequest.ts
 src/models/CreateTeamInvitation201Response.ts
@@ -794,6 +812,10 @@ src/models/GetAccount200Response.ts
 src/models/GetAccount200ResponseLimits.ts
 src/models/GetAccount200ResponseRateLimits.ts
 src/models/GetAccount200ResponseSubscription.ts
+src/models/GetOnDemandBatch200Response.ts
+src/models/GetOnDemandBatchResults200Response.ts
+src/models/GetOnDemandCredits200Response.ts
+src/models/GetOnDemandCredits200ResponseModelsInner.ts
 src/models/IntelligenceTask.ts
 src/models/IntelligenceTaskCreateRequest.ts
 src/models/IntelligenceTaskProduct.ts
@@ -805,6 +827,7 @@ src/models/IntelligenceTasksResponse.ts
 src/models/LaunchRecommendationsRequest.ts
 src/models/ListApiKeys200Response.ts
 src/models/ListCompetitors200Response.ts
+src/models/ListOnDemandBatches200Response.ts
 src/models/ListProjects200Response.ts
 src/models/ListTeamInvitations200Response.ts
 src/models/ListTeamMembers200Response.ts
@@ -833,6 +856,9 @@ src/models/MentionRecord.ts
 src/models/MentionsResponse.ts
 src/models/MetricsFiltersEcho.ts
 src/models/ModelsResponse.ts
+src/models/OnDemandBatch.ts
+src/models/OnDemandBatchCreated.ts
+src/models/OnDemandItem.ts
 src/models/OwnedMediaAgeBucketShare.ts
 src/models/OwnedMediaCitedItem.ts
 src/models/OwnedMediaCitedItemStats.ts

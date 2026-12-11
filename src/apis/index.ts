@@ -17,6 +17,7 @@ export * from './HealthApi';
 export * from './LocationsApi';
 export * from './MentionsCitationsApi';
 export * from './MetricsApi';
+export * from './OnDemandAPIApi';
 export * from './OwnedMediaCommunitiesApi';
 export * from './ProjectsApi';
 export * from './PromptsApi';
