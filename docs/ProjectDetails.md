@@ -17,6 +17,7 @@ Name | Type
 `description` | string
 `matchingNames` | Array&lt;string&gt;
 `additionalOwnedDomains` | Array&lt;string&gt;
+`ownedPlatformPaths` | Array&lt;string&gt;
 `industry` | any
 `businessModel` | string
 `businessModelOther` | string
@@ -59,6 +60,7 @@ const example = {
   "description": null,
   "matchingNames": null,
   "additionalOwnedDomains": null,
+  "ownedPlatformPaths": null,
   "industry": null,
   "businessModel": null,
   "businessModelOther": null,

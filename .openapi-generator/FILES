@@ -151,6 +151,7 @@ docs/CollectionUpdateResponse.md
 docs/CollectionUpdateResponseCollection.md
 docs/CollectionsResponse.md
 docs/CollectionsTagsApi.md
+docs/CompareSiteCrawls200Response.md
 docs/Competitor.md
 docs/CompetitorCitationRecord.md
 docs/CompetitorCitationsResponse.md
@@ -166,6 +167,8 @@ docs/CompetitorSuggestionsResponse.md
 docs/CompetitorUpdateResponse.md
 docs/CompetitorUpdateResponseCompetitor.md
 docs/CompetitorsApi.md
+docs/ControlSiteCrawl200Response.md
+docs/ControlSiteCrawlRequest.md
 docs/CreateAnnotationRequest.md
 docs/CreateApiKey201Response.md
 docs/CreateApiKeyRequest.md
@@ -177,6 +180,10 @@ docs/CreateOnDemandBatchRequestCompetitorsInner.md
 docs/CreateOnDemandBatchRequestLocation.md
 docs/CreateProjectDraftRequest.md
 docs/CreateReputationReportRequest.md
+docs/CreateSiteCrawlExport201Response.md
+docs/CreateSiteCrawlExportRequest.md
+docs/CreateSiteCrawlExtraction201Response.md
+docs/CreateSiteCrawlExtractionRequest.md
 docs/CreateTeamInvitation201Response.md
 docs/CreateTeamInvitationRequest.md
 docs/CreateTechnicalGeoReportsRequest.md
@@ -193,6 +200,7 @@ docs/CustomReportWidget.md
 docs/CustomReportWidgetRef.md
 docs/CustomReportsApi.md
 docs/CustomReportsResponse.md
+docs/DeleteSiteCrawlExtraction200Response.md
 docs/DeleteWebhook200Response.md
 docs/FactCheckApi.md
 docs/FactCheckFact.md
@@ -251,7 +259,16 @@ docs/GetOnDemandBatch200Response.md
 docs/GetOnDemandBatchResults200Response.md
 docs/GetOnDemandCredits200Response.md
 docs/GetOnDemandCredits200ResponseModelsInner.md
+docs/GetSiteCrawl200Response.md
+docs/GetSiteCrawlInlinks200Response.md
+docs/GetSiteCrawlIssues200Response.md
+docs/GetSiteCrawlLiveTelemetry200Response.md
+docs/GetSiteCrawlLogsJoin200Response.md
+docs/GetSiteCrawlPageContent200Response.md
+docs/GetSiteCrawlSegments200Response.md
+docs/GetSiteCrawlStructure200Response.md
 docs/HealthApi.md
+docs/InspectSiteCrawlUrl200Response.md
 docs/IntelligenceTask.md
 docs/IntelligenceTaskCreateRequest.md
 docs/IntelligenceTaskProduct.md
@@ -265,6 +282,8 @@ docs/ListApiKeys200Response.md
 docs/ListCompetitors200Response.md
 docs/ListOnDemandBatches200Response.md
 docs/ListProjects200Response.md
+docs/ListSiteCrawlExtractions200Response.md
+docs/ListSiteCrawls200Response.md
 docs/ListTeamInvitations200Response.md
 docs/ListTeamMembers200Response.md
 docs/ListWebhooks200Response.md
@@ -386,6 +405,8 @@ docs/PromptsResponse.md
 docs/QueryFanOutRow.md
 docs/QueryFanOutsResponse.md
 docs/QuerySearchConsoleRequest.md
+docs/QuerySiteCrawlUrls200Response.md
+docs/QuerySiteCrawlUrlsRequest.md
 docs/QueryWebAnalyticsRequest.md
 docs/RecommendationDetailResponse.md
 docs/RecommendationDetailResponseItemCounts.md
@@ -412,6 +433,7 @@ docs/ReputationReportsResponse.md
 docs/ReputationStudiesApi.md
 docs/RevokeApiKey200Response.md
 docs/RevokeTeamInvitation200Response.md
+docs/RunSiteCrawlExtractions200Response.md
 docs/SampleWebhookPayloads200Response.md
 docs/SampleWebhookPayloads200ResponseDataInner.md
 docs/SearchConsoleAiComparisonPageRow.md
@@ -476,6 +498,7 @@ docs/ShoppingAdsApi.md
 docs/ShoppingResponse.md
 docs/ShoppingRow.md
 docs/ShoppingTotals.md
+docs/SiteCrawlerApi.md
 docs/SourceRecord.md
 docs/SourcesCitationIntelligenceApi.md
 docs/SourcesResponse.md
@@ -486,6 +509,9 @@ docs/SovResponseOthersInner.md
 docs/SovResponseOverTimeInner.md
 docs/SovResponsePeriodsInner.md
 docs/SovResponseSample.md
+docs/StartSiteCrawl200Response.md
+docs/StartSiteCrawl201Response.md
+docs/StartSiteCrawlRequest.md
 docs/StoreConnectionResponse.md
 docs/StoreConnectionResponseAccount.md
 docs/StoreConnectionResponseCandidatesInner.md
@@ -603,6 +629,7 @@ src/apis/ReputationStudiesApi.ts
 src/apis/SearchConsoleApi.ts
 src/apis/SentimentsApi.ts
 src/apis/ShoppingAdsApi.ts
+src/apis/SiteCrawlerApi.ts
 src/apis/SourcesCitationIntelligenceApi.ts
 src/apis/StoreIntegrationsApi.ts
 src/apis/TeamApi.ts
@@ -751,6 +778,7 @@ src/models/CollectionDeleteResponse.ts
 src/models/CollectionUpdateResponse.ts
 src/models/CollectionUpdateResponseCollection.ts
 src/models/CollectionsResponse.ts
+src/models/CompareSiteCrawls200Response.ts
 src/models/Competitor.ts
 src/models/CompetitorCitationRecord.ts
 src/models/CompetitorCitationsResponse.ts
@@ -765,6 +793,8 @@ src/models/CompetitorSuggestion.ts
 src/models/CompetitorSuggestionsResponse.ts
 src/models/CompetitorUpdateResponse.ts
 src/models/CompetitorUpdateResponseCompetitor.ts
+src/models/ControlSiteCrawl200Response.ts
+src/models/ControlSiteCrawlRequest.ts
 src/models/CreateAnnotationRequest.ts
 src/models/CreateApiKey201Response.ts
 src/models/CreateApiKeyRequest.ts
@@ -776,6 +806,10 @@ src/models/CreateOnDemandBatchRequestCompetitorsInner.ts
 src/models/CreateOnDemandBatchRequestLocation.ts
 src/models/CreateProjectDraftRequest.ts
 src/models/CreateReputationReportRequest.ts
+src/models/CreateSiteCrawlExport201Response.ts
+src/models/CreateSiteCrawlExportRequest.ts
+src/models/CreateSiteCrawlExtraction201Response.ts
+src/models/CreateSiteCrawlExtractionRequest.ts
 src/models/CreateTeamInvitation201Response.ts
 src/models/CreateTeamInvitationRequest.ts
 src/models/CreateTechnicalGeoReportsRequest.ts
@@ -791,6 +825,7 @@ src/models/CustomReportSummary.ts
 src/models/CustomReportWidget.ts
 src/models/CustomReportWidgetRef.ts
 src/models/CustomReportsResponse.ts
+src/models/DeleteSiteCrawlExtraction200Response.ts
 src/models/DeleteWebhook200Response.ts
 src/models/FactCheckFact.ts
 src/models/FactCheckFactsResponse.ts
@@ -846,6 +881,15 @@ src/models/GetOnDemandBatch200Response.ts
 src/models/GetOnDemandBatchResults200Response.ts
 src/models/GetOnDemandCredits200Response.ts
 src/models/GetOnDemandCredits200ResponseModelsInner.ts
+src/models/GetSiteCrawl200Response.ts
+src/models/GetSiteCrawlInlinks200Response.ts
+src/models/GetSiteCrawlIssues200Response.ts
+src/models/GetSiteCrawlLiveTelemetry200Response.ts
+src/models/GetSiteCrawlLogsJoin200Response.ts
+src/models/GetSiteCrawlPageContent200Response.ts
+src/models/GetSiteCrawlSegments200Response.ts
+src/models/GetSiteCrawlStructure200Response.ts
+src/models/InspectSiteCrawlUrl200Response.ts
 src/models/IntelligenceTask.ts
 src/models/IntelligenceTaskCreateRequest.ts
 src/models/IntelligenceTaskProduct.ts
@@ -859,6 +903,8 @@ src/models/ListApiKeys200Response.ts
 src/models/ListCompetitors200Response.ts
 src/models/ListOnDemandBatches200Response.ts
 src/models/ListProjects200Response.ts
+src/models/ListSiteCrawlExtractions200Response.ts
+src/models/ListSiteCrawls200Response.ts
 src/models/ListTeamInvitations200Response.ts
 src/models/ListTeamMembers200Response.ts
 src/models/ListWebhooks200Response.ts
@@ -973,6 +1019,8 @@ src/models/PromptsResponse.ts
 src/models/QueryFanOutRow.ts
 src/models/QueryFanOutsResponse.ts
 src/models/QuerySearchConsoleRequest.ts
+src/models/QuerySiteCrawlUrls200Response.ts
+src/models/QuerySiteCrawlUrlsRequest.ts
 src/models/QueryWebAnalyticsRequest.ts
 src/models/RecommendationDetailResponse.ts
 src/models/RecommendationDetailResponseItemCounts.ts
@@ -997,6 +1045,7 @@ src/models/ReputationReportSummary.ts
 src/models/ReputationReportsResponse.ts
 src/models/RevokeApiKey200Response.ts
 src/models/RevokeTeamInvitation200Response.ts
+src/models/RunSiteCrawlExtractions200Response.ts
 src/models/SampleWebhookPayloads200Response.ts
 src/models/SampleWebhookPayloads200ResponseDataInner.ts
 src/models/SearchConsoleAiComparisonPageRow.ts
@@ -1067,6 +1116,9 @@ src/models/SovResponseOthersInner.ts
 src/models/SovResponseOverTimeInner.ts
 src/models/SovResponsePeriodsInner.ts
 src/models/SovResponseSample.ts
+src/models/StartSiteCrawl200Response.ts
+src/models/StartSiteCrawl201Response.ts
+src/models/StartSiteCrawlRequest.ts
 src/models/StoreConnectionResponse.ts
 src/models/StoreConnectionResponseAccount.ts
 src/models/StoreConnectionResponseCandidatesInner.ts

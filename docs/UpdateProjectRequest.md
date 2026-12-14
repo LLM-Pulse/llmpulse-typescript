@@ -18,6 +18,7 @@ Name | Type
 `primaryProducts` | Array&lt;string&gt;
 `matchingNames` | Array&lt;string&gt;
 `additionalOwnedDomains` | Array&lt;string&gt;
+`ownedPlatformPaths` | Array&lt;string&gt;
 `promptLimit` | number
 `projectType` | string
 `pitch` | boolean
@@ -41,6 +42,7 @@ const example = {
   "primaryProducts": null,
   "matchingNames": null,
   "additionalOwnedDomains": null,
+  "ownedPlatformPaths": null,
   "promptLimit": null,
   "projectType": null,
   "pitch": null,

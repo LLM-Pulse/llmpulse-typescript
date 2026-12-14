@@ -26,6 +26,7 @@ export * from './ReputationStudiesApi';
 export * from './SearchConsoleApi';
 export * from './SentimentsApi';
 export * from './ShoppingAdsApi';
+export * from './SiteCrawlerApi';
 export * from './SourcesCitationIntelligenceApi';
 export * from './StoreIntegrationsApi';
 export * from './TeamApi';

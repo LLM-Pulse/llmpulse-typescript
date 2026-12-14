@@ -20,6 +20,7 @@ Name | Type
 `goals` | string
 `matchingNames` | Array&lt;string&gt;
 `additionalOwnedDomains` | Array&lt;string&gt;
+`ownedPlatformPaths` | Array&lt;string&gt;
 `promptLimit` | number
 `projectType` | string
 
@@ -43,6 +44,7 @@ const example = {
   "goals": null,
   "matchingNames": null,
   "additionalOwnedDomains": null,
+  "ownedPlatformPaths": null,
   "promptLimit": null,
   "projectType": null,
 } satisfies ProjectProfile

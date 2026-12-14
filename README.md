@@ -1,4 +1,4 @@
-# @llmpulse/sdk@1.121.0
+# @llmpulse/sdk@1.122.0
 
 A TypeScript SDK client for the api.llmpulse.ai API.
 
@@ -209,6 +209,26 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 *ShoppingAdsApi* | [**listAds**](docs/ShoppingAdsApi.md#listads) | **GET** /dimensions/ads | List AI ad placements
 *ShoppingAdsApi* | [**listLocalBusinesses**](docs/ShoppingAdsApi.md#listlocalbusinesses) | **GET** /dimensions/local_businesses | List local businesses
 *ShoppingAdsApi* | [**listShopping**](docs/ShoppingAdsApi.md#listshopping) | **GET** /dimensions/shopping | List shopping results
+*SiteCrawlerApi* | [**compareSiteCrawls**](docs/SiteCrawlerApi.md#comparesitecrawls) | **GET** /site_crawls/{id}/compare | Compare two Site Crawler runs
+*SiteCrawlerApi* | [**controlSiteCrawl**](docs/SiteCrawlerApi.md#controlsitecrawloperation) | **POST** /site_crawls/{id}/control | Control an active Site Crawler run
+*SiteCrawlerApi* | [**createSiteCrawlExport**](docs/SiteCrawlerApi.md#createsitecrawlexportoperation) | **POST** /site_crawls/{id}/exports | Create a Site Crawler bulk export
+*SiteCrawlerApi* | [**createSiteCrawlExtraction**](docs/SiteCrawlerApi.md#createsitecrawlextractionoperation) | **POST** /site_crawl_extractions | Create a custom Site Crawler extraction
+*SiteCrawlerApi* | [**deleteSiteCrawlExtraction**](docs/SiteCrawlerApi.md#deletesitecrawlextraction) | **DELETE** /site_crawl_extractions/{id} | Delete a custom Site Crawler extraction
+*SiteCrawlerApi* | [**getSiteCrawl**](docs/SiteCrawlerApi.md#getsitecrawl) | **GET** /site_crawls/{id} | Get a Site Crawler run summary
+*SiteCrawlerApi* | [**getSiteCrawlExport**](docs/SiteCrawlerApi.md#getsitecrawlexport) | **GET** /site_crawls/{id}/exports/{export_id} | Get Site Crawler export status &amp; download URL
+*SiteCrawlerApi* | [**getSiteCrawlInlinks**](docs/SiteCrawlerApi.md#getsitecrawlinlinks) | **GET** /site_crawls/{id}/inlinks | List internal body inlinks for a URL
+*SiteCrawlerApi* | [**getSiteCrawlIssues**](docs/SiteCrawlerApi.md#getsitecrawlissues) | **GET** /site_crawls/{id}/issues | List Site Crawler issues (5-state diff)
+*SiteCrawlerApi* | [**getSiteCrawlLiveTelemetry**](docs/SiteCrawlerApi.md#getsitecrawllivetelemetry) | **GET** /site_crawls/{id}/live | Get live Site Crawler telemetry
+*SiteCrawlerApi* | [**getSiteCrawlLogsJoin**](docs/SiteCrawlerApi.md#getsitecrawllogsjoin) | **GET** /site_crawls/{id}/logs_join | Get Crawl x Logs cross-join report
+*SiteCrawlerApi* | [**getSiteCrawlPageContent**](docs/SiteCrawlerApi.md#getsitecrawlpagecontent) | **GET** /site_crawls/{id}/page_content | Fetch archived page Markdown or HTML (+ optional diff)
+*SiteCrawlerApi* | [**getSiteCrawlSegments**](docs/SiteCrawlerApi.md#getsitecrawlsegments) | **GET** /site_crawls/{id}/segments | Get Site Crawler metrics by URL Segment
+*SiteCrawlerApi* | [**getSiteCrawlStructure**](docs/SiteCrawlerApi.md#getsitecrawlstructure) | **GET** /site_crawls/{id}/structure | Get Site Crawler structure report
+*SiteCrawlerApi* | [**inspectSiteCrawlUrl**](docs/SiteCrawlerApi.md#inspectsitecrawlurl) | **GET** /site_crawls/{id}/url | Inspect a single crawled URL (360-degree dossier)
+*SiteCrawlerApi* | [**listSiteCrawlExtractions**](docs/SiteCrawlerApi.md#listsitecrawlextractions) | **GET** /site_crawl_extractions | List custom Site Crawler extractions
+*SiteCrawlerApi* | [**listSiteCrawls**](docs/SiteCrawlerApi.md#listsitecrawls) | **GET** /site_crawls | List Site Crawler runs
+*SiteCrawlerApi* | [**querySiteCrawlUrls**](docs/SiteCrawlerApi.md#querysitecrawlurlsoperation) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs in DuckDB
+*SiteCrawlerApi* | [**runSiteCrawlExtractions**](docs/SiteCrawlerApi.md#runsitecrawlextractions) | **POST** /site_crawls/{id}/extractions/run | Re-run custom extractions on 30-day HTML archive
+*SiteCrawlerApi* | [**startSiteCrawl**](docs/SiteCrawlerApi.md#startsitecrawloperation) | **POST** /site_crawls | Start a Site Crawler run
 *SourcesCitationIntelligenceApi* | [**addUrlListEntries**](docs/SourcesCitationIntelligenceApi.md#addurllistentries) | **POST** /url_lists/{id}/entries | Add entries to a URL list
 *SourcesCitationIntelligenceApi* | [**createUrlList**](docs/SourcesCitationIntelligenceApi.md#createurllist) | **POST** /url_lists | Create a URL list
 *SourcesCitationIntelligenceApi* | [**deleteUrlList**](docs/SourcesCitationIntelligenceApi.md#deleteurllist) | **DELETE** /url_lists/{id} | Delete a URL list
@@ -388,6 +408,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [CollectionUpdateResponse](docs/CollectionUpdateResponse.md)
 - [CollectionUpdateResponseCollection](docs/CollectionUpdateResponseCollection.md)
 - [CollectionsResponse](docs/CollectionsResponse.md)
+- [CompareSiteCrawls200Response](docs/CompareSiteCrawls200Response.md)
 - [Competitor](docs/Competitor.md)
 - [CompetitorCitationRecord](docs/CompetitorCitationRecord.md)
 - [CompetitorCitationsResponse](docs/CompetitorCitationsResponse.md)
@@ -402,6 +423,8 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [CompetitorSuggestionsResponse](docs/CompetitorSuggestionsResponse.md)
 - [CompetitorUpdateResponse](docs/CompetitorUpdateResponse.md)
 - [CompetitorUpdateResponseCompetitor](docs/CompetitorUpdateResponseCompetitor.md)
+- [ControlSiteCrawl200Response](docs/ControlSiteCrawl200Response.md)
+- [ControlSiteCrawlRequest](docs/ControlSiteCrawlRequest.md)
 - [CreateAnnotationRequest](docs/CreateAnnotationRequest.md)
 - [CreateApiKey201Response](docs/CreateApiKey201Response.md)
 - [CreateApiKeyRequest](docs/CreateApiKeyRequest.md)
@@ -413,6 +436,10 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [CreateOnDemandBatchRequestLocation](docs/CreateOnDemandBatchRequestLocation.md)
 - [CreateProjectDraftRequest](docs/CreateProjectDraftRequest.md)
 - [CreateReputationReportRequest](docs/CreateReputationReportRequest.md)
+- [CreateSiteCrawlExport201Response](docs/CreateSiteCrawlExport201Response.md)
+- [CreateSiteCrawlExportRequest](docs/CreateSiteCrawlExportRequest.md)
+- [CreateSiteCrawlExtraction201Response](docs/CreateSiteCrawlExtraction201Response.md)
+- [CreateSiteCrawlExtractionRequest](docs/CreateSiteCrawlExtractionRequest.md)
 - [CreateTeamInvitation201Response](docs/CreateTeamInvitation201Response.md)
 - [CreateTeamInvitationRequest](docs/CreateTeamInvitationRequest.md)
 - [CreateTechnicalGeoReportsRequest](docs/CreateTechnicalGeoReportsRequest.md)
@@ -428,6 +455,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [CustomReportWidget](docs/CustomReportWidget.md)
 - [CustomReportWidgetRef](docs/CustomReportWidgetRef.md)
 - [CustomReportsResponse](docs/CustomReportsResponse.md)
+- [DeleteSiteCrawlExtraction200Response](docs/DeleteSiteCrawlExtraction200Response.md)
 - [DeleteWebhook200Response](docs/DeleteWebhook200Response.md)
 - [FactCheckFact](docs/FactCheckFact.md)
 - [FactCheckFactsResponse](docs/FactCheckFactsResponse.md)
@@ -483,6 +511,15 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [GetOnDemandBatchResults200Response](docs/GetOnDemandBatchResults200Response.md)
 - [GetOnDemandCredits200Response](docs/GetOnDemandCredits200Response.md)
 - [GetOnDemandCredits200ResponseModelsInner](docs/GetOnDemandCredits200ResponseModelsInner.md)
+- [GetSiteCrawl200Response](docs/GetSiteCrawl200Response.md)
+- [GetSiteCrawlInlinks200Response](docs/GetSiteCrawlInlinks200Response.md)
+- [GetSiteCrawlIssues200Response](docs/GetSiteCrawlIssues200Response.md)
+- [GetSiteCrawlLiveTelemetry200Response](docs/GetSiteCrawlLiveTelemetry200Response.md)
+- [GetSiteCrawlLogsJoin200Response](docs/GetSiteCrawlLogsJoin200Response.md)
+- [GetSiteCrawlPageContent200Response](docs/GetSiteCrawlPageContent200Response.md)
+- [GetSiteCrawlSegments200Response](docs/GetSiteCrawlSegments200Response.md)
+- [GetSiteCrawlStructure200Response](docs/GetSiteCrawlStructure200Response.md)
+- [InspectSiteCrawlUrl200Response](docs/InspectSiteCrawlUrl200Response.md)
 - [IntelligenceTask](docs/IntelligenceTask.md)
 - [IntelligenceTaskCreateRequest](docs/IntelligenceTaskCreateRequest.md)
 - [IntelligenceTaskProduct](docs/IntelligenceTaskProduct.md)
@@ -496,6 +533,8 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [ListCompetitors200Response](docs/ListCompetitors200Response.md)
 - [ListOnDemandBatches200Response](docs/ListOnDemandBatches200Response.md)
 - [ListProjects200Response](docs/ListProjects200Response.md)
+- [ListSiteCrawlExtractions200Response](docs/ListSiteCrawlExtractions200Response.md)
+- [ListSiteCrawls200Response](docs/ListSiteCrawls200Response.md)
 - [ListTeamInvitations200Response](docs/ListTeamInvitations200Response.md)
 - [ListTeamMembers200Response](docs/ListTeamMembers200Response.md)
 - [ListWebhooks200Response](docs/ListWebhooks200Response.md)
@@ -610,6 +649,8 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [QueryFanOutRow](docs/QueryFanOutRow.md)
 - [QueryFanOutsResponse](docs/QueryFanOutsResponse.md)
 - [QuerySearchConsoleRequest](docs/QuerySearchConsoleRequest.md)
+- [QuerySiteCrawlUrls200Response](docs/QuerySiteCrawlUrls200Response.md)
+- [QuerySiteCrawlUrlsRequest](docs/QuerySiteCrawlUrlsRequest.md)
 - [QueryWebAnalyticsRequest](docs/QueryWebAnalyticsRequest.md)
 - [RecommendationDetailResponse](docs/RecommendationDetailResponse.md)
 - [RecommendationDetailResponseItemCounts](docs/RecommendationDetailResponseItemCounts.md)
@@ -634,6 +675,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [ReputationReportsResponse](docs/ReputationReportsResponse.md)
 - [RevokeApiKey200Response](docs/RevokeApiKey200Response.md)
 - [RevokeTeamInvitation200Response](docs/RevokeTeamInvitation200Response.md)
+- [RunSiteCrawlExtractions200Response](docs/RunSiteCrawlExtractions200Response.md)
 - [SampleWebhookPayloads200Response](docs/SampleWebhookPayloads200Response.md)
 - [SampleWebhookPayloads200ResponseDataInner](docs/SampleWebhookPayloads200ResponseDataInner.md)
 - [SearchConsoleAiComparisonPageRow](docs/SearchConsoleAiComparisonPageRow.md)
@@ -704,6 +746,9 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [SovResponseOverTimeInner](docs/SovResponseOverTimeInner.md)
 - [SovResponsePeriodsInner](docs/SovResponsePeriodsInner.md)
 - [SovResponseSample](docs/SovResponseSample.md)
+- [StartSiteCrawl200Response](docs/StartSiteCrawl200Response.md)
+- [StartSiteCrawl201Response](docs/StartSiteCrawl201Response.md)
+- [StartSiteCrawlRequest](docs/StartSiteCrawlRequest.md)
 - [StoreConnectionResponse](docs/StoreConnectionResponse.md)
 - [StoreConnectionResponseAccount](docs/StoreConnectionResponseAccount.md)
 - [StoreConnectionResponseCandidatesInner](docs/StoreConnectionResponseCandidatesInner.md)
@@ -807,8 +852,8 @@ This TypeScript SDK client supports the [Fetch API](https://fetch.spec.whatwg.or
 and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.121.0`
-- Package version: `1.121.0`
+- API version: `1.122.0`
+- Package version: `1.122.0`
 - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 
