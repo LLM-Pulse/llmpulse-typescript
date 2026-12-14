@@ -11,6 +11,7 @@ Name | Type
 `dslSource` | string
 `stripWww` | boolean
 `otherLabel` | string
+`suggestUnmatched` | boolean
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "dslSource": null,
   "stripWww": null,
   "otherLabel": null,
+  "suggestUnmatched": null,
 } satisfies UrlSegmentationPreviewRequest
 
 console.log(example)

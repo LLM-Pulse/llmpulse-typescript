@@ -537,6 +537,7 @@ export * from './UrlSegmentationPreviewResponse';
 export * from './UrlSegmentationPreviewSegment';
 export * from './UrlSegmentationRule';
 export * from './UrlSegmentationSampleUrl';
+export * from './UrlSegmentationSuggestedAddition';
 export * from './UrlSegmentationUpdateRequest';
 export * from './UrlSegmentationsListResponse';
 export * from './WebAnalyticsQueryResponse';

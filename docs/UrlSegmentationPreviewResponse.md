@@ -21,6 +21,7 @@ Name | Type
 `dslSource` | string
 `segments` | [Array&lt;UrlSegmentationPreviewSegment&gt;](UrlSegmentationPreviewSegment.md)
 `unmatchedUrls` | [Array&lt;UrlSegmentationSampleUrl&gt;](UrlSegmentationSampleUrl.md)
+`suggestedAdditions` | [Array&lt;UrlSegmentationSuggestedAddition&gt;](UrlSegmentationSuggestedAddition.md)
 `requestId` | string
 
 ## Example
@@ -45,6 +46,7 @@ const example = {
   "dslSource": null,
   "segments": null,
   "unmatchedUrls": null,
+  "suggestedAdditions": null,
   "requestId": null,
 } satisfies UrlSegmentationPreviewResponse
 

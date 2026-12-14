@@ -569,6 +569,7 @@ docs/UrlSegmentationPreviewResponse.md
 docs/UrlSegmentationPreviewSegment.md
 docs/UrlSegmentationRule.md
 docs/UrlSegmentationSampleUrl.md
+docs/UrlSegmentationSuggestedAddition.md
 docs/UrlSegmentationUpdateRequest.md
 docs/UrlSegmentationsListResponse.md
 docs/WebAnalyticsQueryResponse.md
@@ -1146,6 +1147,7 @@ src/models/UrlSegmentationPreviewResponse.ts
 src/models/UrlSegmentationPreviewSegment.ts
 src/models/UrlSegmentationRule.ts
 src/models/UrlSegmentationSampleUrl.ts
+src/models/UrlSegmentationSuggestedAddition.ts
 src/models/UrlSegmentationUpdateRequest.ts
 src/models/UrlSegmentationsListResponse.ts
 src/models/WebAnalyticsQueryResponse.ts

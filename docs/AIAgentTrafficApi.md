@@ -827,7 +827,7 @@ example().catch(console.error);
 
 Preview Shared URL Segmentation rules (Scale plan or above)
 
-Evaluates candidate Shared URL Segmentation rules or Segment Language DSL (dsl_source) against real project URLs (up to 50,000 log URLs or owned cited URLs) without saving. Returns per-segment URL and request coverage, sample matched URLs, and top unmatched URLs so rules can be refined before saving. Read-only POST: works with read-only API keys. Requires the Scale plan or above and Project Settings read permission for team members.
+Evaluates candidate Shared URL Segmentation rules or Segment Language DSL (dsl_source) against real project URLs (up to 50,000 log URLs or owned cited URLs) without saving. Returns per-segment URL and request coverage, sample matched URLs, and top unmatched URLs. Pass suggest_unmatched&#x3D;true to receive validated additive AI rule suggestions (new_rule or extend_rule) covering unmatched URLs while keeping existing rules intact (requires an active spendable account, Project Settings update permission for team members, and is unavailable on client portals). Read-only POST: works with read-only API keys. Requires the Scale plan or above and Project Settings read permission for team members.
 
 ### Example
 
@@ -891,6 +891,8 @@ example().catch(console.error);
 | **403** | Endpoint requires a higher plan tier |  -  |
 | **404** | Resource not found |  -  |
 | **422** | Invalid parameters |  -  |
+| **429** | Too many requests for this user or project; retry later |  -  |
+| **502** | The AI generation failed; retry the request |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
