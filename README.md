@@ -1,4 +1,4 @@
-# @llmpulse/sdk@1.118.0
+# @llmpulse/sdk@1.119.0
 
 A TypeScript SDK client for the api.llmpulse.ai API.
 
@@ -18,7 +18,7 @@ import {
   Configuration,
   AIAgentTrafficApi,
 } from '@llmpulse/sdk';
-import type { GetAgentTrafficRequest } from '@llmpulse/sdk';
+import type { CreateUrlSegmentationRequest } from '@llmpulse/sdk';
 
 async function example() {
   console.log("🚀 Testing @llmpulse/sdk SDK...");
@@ -29,26 +29,12 @@ async function example() {
   const api = new AIAgentTrafficApi(config);
 
   const body = {
-    // number | Project ID
-    projectId: 56,
-    // number | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
-    range: 56,
-    // Date (optional)
-    from: 2013-10-20T19:20:30+01:00,
-    // Date | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
-    to: 2013-10-20T19:20:30+01:00,
-    // string | Filter by bot slug (e.g. gptbot, claudebot, perplexitybot) (optional)
-    bot: bot_example,
-    // string | Filter by company (e.g. openai, anthropic, google) (optional)
-    company: company_example,
-    // 'bot' | 'company' (optional)
-    groupBy: groupBy_example,
-    // 'day' | 'week' | 'month' (optional)
-    granularity: granularity_example,
-  } satisfies GetAgentTrafficRequest;
+    // UrlSegmentationCreateRequest
+    urlSegmentationCreateRequest: ...,
+  } satisfies CreateUrlSegmentationRequest;
 
   try {
-    const data = await api.getAgentTraffic(body);
+    const data = await api.createUrlSegmentation(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -68,11 +54,18 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 | Class | Method | HTTP request | Description
 | ----- | ------ | ------------ | -------------
-*AIAgentTrafficApi* | [**getAgentTraffic**](docs/AIAgentTrafficApi.md#getagenttraffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above, Beta)
+*AIAgentTrafficApi* | [**createUrlSegmentation**](docs/AIAgentTrafficApi.md#createurlsegmentation) | **POST** /url_segmentations | Create a Shared URL Segmentation (Scale plan or above)
+*AIAgentTrafficApi* | [**deleteUrlSegmentation**](docs/AIAgentTrafficApi.md#deleteurlsegmentation) | **DELETE** /url_segmentations/{id} | Delete a Shared URL Segmentation (Scale plan or above)
+*AIAgentTrafficApi* | [**getAgentTraffic**](docs/AIAgentTrafficApi.md#getagenttraffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above)
+*AIAgentTrafficApi* | [**getAgentTrafficSegments**](docs/AIAgentTrafficApi.md#getagenttrafficsegments) | **GET** /agent_traffic/segments | Segmented AI bot &amp; crawler traffic (Scale plan or above)
 *AIAgentTrafficApi* | [**getAiTraffic**](docs/AIAgentTrafficApi.md#getaitraffic) | **GET** /metrics/ai_traffic | AI referral traffic (Scale plan or above)
 *AIAgentTrafficApi* | [**getWebAnalyticsSchema**](docs/AIAgentTrafficApi.md#getwebanalyticsschema) | **GET** /web_analytics/schema | Web analytics query format (Growth+)
 *AIAgentTrafficApi* | [**listAgentBots**](docs/AIAgentTrafficApi.md#listagentbots) | **GET** /dimensions/agent_bots | AI bot catalog (Scale plan or above)
+*AIAgentTrafficApi* | [**listAgentTrafficUrls**](docs/AIAgentTrafficApi.md#listagenttrafficurls) | **GET** /agent_traffic/urls | Per-URL AI bot &amp; crawler traffic (Scale plan or above)
+*AIAgentTrafficApi* | [**listUrlSegmentations**](docs/AIAgentTrafficApi.md#listurlsegmentations) | **GET** /url_segmentations | List Shared URL Segmentations (Scale plan or above)
+*AIAgentTrafficApi* | [**previewUrlSegmentation**](docs/AIAgentTrafficApi.md#previewurlsegmentation) | **POST** /url_segmentations/preview | Preview Shared URL Segmentation rules (Scale plan or above)
 *AIAgentTrafficApi* | [**queryWebAnalytics**](docs/AIAgentTrafficApi.md#querywebanalyticsoperation) | **POST** /web_analytics/query | Live web analytics query (Growth+)
+*AIAgentTrafficApi* | [**updateUrlSegmentation**](docs/AIAgentTrafficApi.md#updateurlsegmentation) | **PATCH** /url_segmentations/{id} | Update a Shared URL Segmentation (Scale plan or above)
 *AIModelInsightsApi* | [**getAiModelInsightsSummary**](docs/AIModelInsightsApi.md#getaimodelinsightssummary) | **GET** /reports/ai_model_insights/summary | AI Model Insights summary
 *AIModelInsightsApi* | [**getAiModelPositionDistribution**](docs/AIModelInsightsApi.md#getaimodelpositiondistribution) | **GET** /reports/ai_model_insights/position_distribution | Position distribution comparison
 *AIModelInsightsApi* | [**getAiOverviewResults**](docs/AIModelInsightsApi.md#getaioverviewresults) | **GET** /reports/ai_model_insights/ai_overview_results | Google AI Overview result availability
@@ -266,6 +259,14 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [AgentBot](docs/AgentBot.md)
 - [AgentBotsResponse](docs/AgentBotsResponse.md)
 - [AgentTrafficResponse](docs/AgentTrafficResponse.md)
+- [AgentTrafficSegmentSummary](docs/AgentTrafficSegmentSummary.md)
+- [AgentTrafficSegmentsDimension](docs/AgentTrafficSegmentsDimension.md)
+- [AgentTrafficSegmentsResponse](docs/AgentTrafficSegmentsResponse.md)
+- [AgentTrafficTotals](docs/AgentTrafficTotals.md)
+- [AgentTrafficUrlBotCount](docs/AgentTrafficUrlBotCount.md)
+- [AgentTrafficUrlRow](docs/AgentTrafficUrlRow.md)
+- [AgentTrafficUrlsFacets](docs/AgentTrafficUrlsFacets.md)
+- [AgentTrafficUrlsResponse](docs/AgentTrafficUrlsResponse.md)
 - [AiModelCitationsRow](docs/AiModelCitationsRow.md)
 - [AiModelDeclineCounts](docs/AiModelDeclineCounts.md)
 - [AiModelDeclinedAnswersResponse](docs/AiModelDeclinedAnswersResponse.md)
@@ -772,6 +773,19 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [UrlListWithCounts](docs/UrlListWithCounts.md)
 - [UrlListWithStats](docs/UrlListWithStats.md)
 - [UrlListsResponse](docs/UrlListsResponse.md)
+- [UrlSegmentationCondition](docs/UrlSegmentationCondition.md)
+- [UrlSegmentationCreateRequest](docs/UrlSegmentationCreateRequest.md)
+- [UrlSegmentationDeleteResponse](docs/UrlSegmentationDeleteResponse.md)
+- [UrlSegmentationDimension](docs/UrlSegmentationDimension.md)
+- [UrlSegmentationLimits](docs/UrlSegmentationLimits.md)
+- [UrlSegmentationMutationResponse](docs/UrlSegmentationMutationResponse.md)
+- [UrlSegmentationPreviewRequest](docs/UrlSegmentationPreviewRequest.md)
+- [UrlSegmentationPreviewResponse](docs/UrlSegmentationPreviewResponse.md)
+- [UrlSegmentationPreviewSegment](docs/UrlSegmentationPreviewSegment.md)
+- [UrlSegmentationRule](docs/UrlSegmentationRule.md)
+- [UrlSegmentationSampleUrl](docs/UrlSegmentationSampleUrl.md)
+- [UrlSegmentationUpdateRequest](docs/UrlSegmentationUpdateRequest.md)
+- [UrlSegmentationsListResponse](docs/UrlSegmentationsListResponse.md)
 - [WebAnalyticsQueryResponse](docs/WebAnalyticsQueryResponse.md)
 - [WebAnalyticsQueryResponseColumnsInner](docs/WebAnalyticsQueryResponseColumnsInner.md)
 - [WebAnalyticsSchemaResponse](docs/WebAnalyticsSchemaResponse.md)
@@ -792,8 +806,8 @@ This TypeScript SDK client supports the [Fetch API](https://fetch.spec.whatwg.or
 and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.118.0`
-- Package version: `1.118.0`
+- API version: `1.119.0`
+- Package version: `1.119.0`
 - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 
