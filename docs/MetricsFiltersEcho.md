@@ -22,6 +22,8 @@ Name | Type
 `competitors` | Array&lt;number&gt;
 `includeProject` | boolean
 `query` | string
+`sourceType` | string
+`inlineOnly` | boolean
 
 ## Example
 
@@ -45,6 +47,8 @@ const example = {
   "competitors": null,
   "includeProject": null,
   "query": null,
+  "sourceType": null,
+  "inlineOnly": null,
 } satisfies MetricsFiltersEcho
 
 console.log(example)

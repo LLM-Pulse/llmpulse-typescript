@@ -610,11 +610,11 @@ example().catch(console.error);
 
 ## getTopSources
 
-> TopSourcesResponse getTopSources(projectId, range, from, to, model, collectionId, countryCode, locationId, languageCode, prompt, promptType, brandKind, sort, query, page, perPage, output, collectionIds, domains)
+> TopSourcesResponse getTopSources(projectId, range, from, to, model, collectionId, countryCode, locationId, languageCode, prompt, promptType, brandKind, sort, query, sourceType, inlineOnly, page, perPage, output, collectionIds, domains)
 
 Top cited sources
 
-Registrable domains most frequently cited in AI responses for the project, including visible citations and background source references. This endpoint remains a domain rollup when exact-subdomain matching is enabled. Results can be sorted by total responses, average mention rate, or average visibility.
+Registrable domains most frequently cited in AI responses for the project, including visible inline citations (position &gt;&#x3D; 1) and background source references (position 0, consulted without a visible inline link) unless inline_only&#x3D;true. Filter by source_type (owned, competitor, third_party, social_media, own_domain, ugc, background) and combine with inline_only&#x3D;true to exclude background references. This endpoint remains a domain rollup when exact-subdomain matching is enabled. Results can be sorted by total responses, average mention rate, or average visibility.
 
 ### Example
 
@@ -662,6 +662,10 @@ async function example() {
     sort: sort_example,
     // string | Filter domains by case-insensitive partial match (optional)
     query: query_example,
+    // 'owned' | 'competitor' | 'third_party' | 'social_media' | 'own_domain' | 'ugc' | 'background' | Filter by source ownership or classification list (background keeps position-0 unlinked sources only). (optional)
+    sourceType: sourceType_example,
+    // boolean | When true, exclude background source references (position 0) and count visible inline citations (position >= 1) only. (optional)
+    inlineOnly: true,
     // number (optional)
     page: 56,
     // number (optional)
@@ -705,6 +709,8 @@ example().catch(console.error);
 | **brandKind** | `brand`, `brand_other`, `non_brand` | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [Optional] [Defaults to `undefined`] [Enum: brand, brand_other, non_brand] |
 | **sort** | `total_responses`, `avg_mention_rate`, `avg_visibility` |  | [Optional] [Defaults to `&#39;total_responses&#39;`] [Enum: total_responses, avg_mention_rate, avg_visibility] |
 | **query** | `string` | Filter domains by case-insensitive partial match | [Optional] [Defaults to `undefined`] |
+| **sourceType** | `owned`, `competitor`, `third_party`, `social_media`, `own_domain`, `ugc`, `background` | Filter by source ownership or classification list (background keeps position-0 unlinked sources only). | [Optional] [Defaults to `undefined`] [Enum: owned, competitor, third_party, social_media, own_domain, ugc, background] |
+| **inlineOnly** | `boolean` | When true, exclude background source references (position 0) and count visible inline citations (position &gt;&#x3D; 1) only. | [Optional] [Defaults to `false`] |
 | **page** | `number` |  | [Optional] [Defaults to `1`] |
 | **perPage** | `number` |  | [Optional] [Defaults to `20`] |
 | **output** | `flat`, `csv` | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \&#39;flat\&#39; returns the same metadata plus \&#39;columns\&#39; and \&#39;rows\&#39;; \&#39;csv\&#39; returns those rows as text/csv. Errors are always returned as JSON. | [Optional] [Defaults to `undefined`] [Enum: flat, csv] |

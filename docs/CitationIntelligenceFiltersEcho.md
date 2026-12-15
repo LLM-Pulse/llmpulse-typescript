@@ -21,6 +21,7 @@ Name | Type
 `key` | string
 `query` | string
 `sourceType` | string
+`inlineOnly` | boolean
 `sentiment` | string
 `contentGap` | string
 
@@ -45,6 +46,7 @@ const example = {
   "key": null,
   "query": null,
   "sourceType": null,
+  "inlineOnly": null,
   "sentiment": null,
   "contentGap": null,
 } satisfies CitationIntelligenceFiltersEcho
