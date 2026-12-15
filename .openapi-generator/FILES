@@ -155,6 +155,10 @@ docs/CompareSiteCrawls200Response.md
 docs/Competitor.md
 docs/CompetitorCitationRecord.md
 docs/CompetitorCitationsResponse.md
+docs/CompetitorContentKpis.md
+docs/CompetitorContentPage.md
+docs/CompetitorContentResponse.md
+docs/CompetitorContentSiteStatus.md
 docs/CompetitorCreateResponse.md
 docs/CompetitorCreateResponseCompetitor.md
 docs/CompetitorDeleteResponse.md
@@ -782,6 +786,10 @@ src/models/CompareSiteCrawls200Response.ts
 src/models/Competitor.ts
 src/models/CompetitorCitationRecord.ts
 src/models/CompetitorCitationsResponse.ts
+src/models/CompetitorContentKpis.ts
+src/models/CompetitorContentPage.ts
+src/models/CompetitorContentResponse.ts
+src/models/CompetitorContentSiteStatus.ts
 src/models/CompetitorCreateResponse.ts
 src/models/CompetitorCreateResponseCompetitor.ts
 src/models/CompetitorDeleteResponse.ts

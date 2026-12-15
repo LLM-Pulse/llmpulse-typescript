@@ -7,6 +7,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 | [**createCompetitor**](CompetitorsApi.md#createcompetitoroperation) | **POST** /competitors | Add a competitor |
 | [**deleteCompetitor**](CompetitorsApi.md#deletecompetitor) | **DELETE** /competitors/{id} | Delete a competitor |
 | [**getCompetitorDetails**](CompetitorsApi.md#getcompetitordetails) | **GET** /dimensions/competitors/{id} | Competitor details |
+| [**listCompetitorContent**](CompetitorsApi.md#listcompetitorcontent) | **GET** /competitors/content | List newly published competitor pages |
 | [**listCompetitorSuggestions**](CompetitorsApi.md#listcompetitorsuggestions) | **GET** /competitors/suggestions | List competitor suggestions |
 | [**listCompetitors**](CompetitorsApi.md#listcompetitors) | **GET** /dimensions/competitors | List competitors |
 | [**updateCompetitor**](CompetitorsApi.md#updatecompetitoroperation) | **PATCH** /competitors/{id} | Update a competitor |
@@ -230,6 +231,103 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Competitor details |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listCompetitorContent
+
+> CompetitorContentResponse listCompetitorContent(projectId, range, from, to, competitorId, cited, page, perPage, output)
+
+List newly published competitor pages
+
+Lists newly published pages detected on tracked competitor domains, newest first, along with whether this project\&#39;s AI answers already cite each page (&#x60;cited&#x60;, &#x60;citations_count&#x60;), summary KPIs, and monitoring status per competitor. History is retained for 90 days. Available on all plans (MCP via OAuth works on every plan; REST API keys require Scale or above, or a grant), on white-label portals, and requires GEO Audits read permission for team members. When two tracked competitors share the same canonical site, unfiltered pages attribute to the first competitor alphabetically (pass &#x60;competitor_id&#x60; to filter to a specific competitor).
+
+### Example
+
+```ts
+import {
+  Configuration,
+  CompetitorsApi,
+} from '@llmpulse/sdk';
+import type { ListCompetitorContentRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new CompetitorsApi(config);
+
+  const body = {
+    // number | Project ID
+    projectId: 56,
+    // number | Number of days to look back, today included (alternative to from/to, which win when both are given). At most 90. Default 30. (optional)
+    range: 56,
+    // Date | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. (optional)
+    from: 2013-10-20,
+    // Date | End date (YYYY-MM-DD), inclusive. Defaults to today. (optional)
+    to: 2013-10-20,
+    // number | Filter newly published pages to one tracked competitor id in the project. (optional)
+    competitorId: 56,
+    // boolean | When true, returns only newly published competitor pages already cited in this project\'s AI answers; when false, returns only uncited pages. (optional)
+    cited: true,
+    // number (optional)
+    page: 56,
+    // number (optional)
+    perPage: 56,
+    // 'flat' | 'csv' | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \'flat\' returns the same metadata plus \'columns\' and \'rows\'; \'csv\' returns those rows as text/csv. Errors are always returned as JSON. (optional)
+    output: output_example,
+  } satisfies ListCompetitorContentRequest;
+
+  try {
+    const data = await api.listCompetitorContent(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **projectId** | `number` | Project ID | [Defaults to `undefined`] |
+| **range** | `number` | Number of days to look back, today included (alternative to from/to, which win when both are given). At most 90. Default 30. | [Optional] [Defaults to `undefined`] |
+| **from** | `Date` | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. | [Optional] [Defaults to `undefined`] |
+| **to** | `Date` | End date (YYYY-MM-DD), inclusive. Defaults to today. | [Optional] [Defaults to `undefined`] |
+| **competitorId** | `number` | Filter newly published pages to one tracked competitor id in the project. | [Optional] [Defaults to `undefined`] |
+| **cited** | `boolean` | When true, returns only newly published competitor pages already cited in this project\&#39;s AI answers; when false, returns only uncited pages. | [Optional] [Defaults to `undefined`] |
+| **page** | `number` |  | [Optional] [Defaults to `1`] |
+| **perPage** | `number` |  | [Optional] [Defaults to `20`] |
+| **output** | `flat`, `csv` | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \&#39;flat\&#39; returns the same metadata plus \&#39;columns\&#39; and \&#39;rows\&#39;; \&#39;csv\&#39; returns those rows as text/csv. Errors are always returned as JSON. | [Optional] [Defaults to `undefined`] [Enum: flat, csv] |
+
+### Return type
+
+[**CompetitorContentResponse**](CompetitorContentResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Paginated newly published competitor pages with KPIs and monitoring status |  -  |
+| **403** | Access forbidden |  -  |
+| **422** | Invalid parameters |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
