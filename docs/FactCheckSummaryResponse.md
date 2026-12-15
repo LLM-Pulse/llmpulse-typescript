@@ -9,22 +9,18 @@ Name | Type
 `projectId` | number
 `enabled` | boolean
 `factSheet` | [FactCheckSheetRef](FactCheckSheetRef.md)
-`from` | Date
-`to` | Date
+`run` | [FactCheckRun](FactCheckRun.md)
+`inFlightRun` | [FactCheckRun](FactCheckRun.md)
+`quota` | [FactCheckQuota](FactCheckQuota.md)
 `model` | string
 `factsStatus` | string
 `factsRefreshedAt` | Date
-`firstResultsAt` | Date
-`firstCheck` | [FactCheckSummaryResponseFirstCheck](FactCheckSummaryResponseFirstCheck.md)
 `answersChecked` | number
 `answersWithError` | number
 `accuracy` | number
-`answersWaiting` | number
-`findingsVerifying` | number
 `findings` | [FactCheckSummaryResponseFindings](FactCheckSummaryResponseFindings.md)
 `pagesStatingErrors` | number
-`granularity` | string
-`accuracySeries` | [Array&lt;FactCheckSeriesPoint&gt;](FactCheckSeriesPoint.md)
+`diff` | [FactCheckDiffSummary](FactCheckDiffSummary.md)
 `appUrl` | string
 `requestId` | string
 
@@ -38,22 +34,18 @@ const example = {
   "projectId": null,
   "enabled": null,
   "factSheet": null,
-  "from": null,
-  "to": null,
+  "run": null,
+  "inFlightRun": null,
+  "quota": null,
   "model": null,
   "factsStatus": null,
   "factsRefreshedAt": null,
-  "firstResultsAt": null,
-  "firstCheck": null,
   "answersChecked": null,
   "answersWithError": null,
   "accuracy": null,
-  "answersWaiting": null,
-  "findingsVerifying": null,
   "findings": null,
   "pagesStatingErrors": null,
-  "granularity": null,
-  "accuracySeries": null,
+  "diff": null,
   "appUrl": null,
   "requestId": null,
 } satisfies FactCheckSummaryResponse

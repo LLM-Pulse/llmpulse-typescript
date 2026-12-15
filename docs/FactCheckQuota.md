@@ -1,24 +1,31 @@
 
-# FactCheckSeriesPoint
+# FactCheckQuota
 
+Monthly account Fact Check run quota; null for project-scoped keys
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`date` | Date
-`value` | number
+`used` | number
+`limit` | number
+`remaining` | number
+`unlimited` | boolean
+`resetsOn` | Date
 
 ## Example
 
 ```typescript
-import type { FactCheckSeriesPoint } from '@llmpulse/sdk'
+import type { FactCheckQuota } from '@llmpulse/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "date": null,
-  "value": null,
-} satisfies FactCheckSeriesPoint
+  "used": null,
+  "limit": null,
+  "remaining": null,
+  "unlimited": null,
+  "resetsOn": null,
+} satisfies FactCheckQuota
 
 console.log(example)
 
@@ -27,7 +34,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as FactCheckSeriesPoint
+const exampleParsed = JSON.parse(exampleJSON) as FactCheckQuota
 console.log(exampleParsed)
 ```
 

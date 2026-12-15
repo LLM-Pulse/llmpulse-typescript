@@ -6,10 +6,10 @@
 
 Name | Type
 ------------ | -------------
+`runId` | number
 `factSheetId` | number
 `status` | string
 `model` | string
-`fixed` | boolean
 
 ## Example
 
@@ -18,10 +18,10 @@ import type { FactCheckFindingsResponseFilters } from '@llmpulse/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
+  "runId": null,
   "factSheetId": null,
   "status": null,
   "model": null,
-  "fixed": null,
 } satisfies FactCheckFindingsResponseFilters
 
 console.log(example)

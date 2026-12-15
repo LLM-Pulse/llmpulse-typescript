@@ -1,7 +1,6 @@
 
 # FactCheckSheetRef
 
-The fact sheet the response reads, or null for the checks against the brand\'s website
 
 ## Properties
 

@@ -1,7 +1,6 @@
 
 # FactCheckSummaryResponseFindings
 
-Findings with answers in the window, by status
 
 ## Properties
 

@@ -1,24 +1,31 @@
 
-# FactCheckFixWindow
+# FactCheckDiffSummary
 
+Confirmed findings diff vs previous run; null on first run
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`checked` | number
-`share` | number
+`previousRunId` | number
+`accuracyDelta` | number
+`_new` | number
+`persists` | number
+`resolved` | number
 
 ## Example
 
 ```typescript
-import type { FactCheckFixWindow } from '@llmpulse/sdk'
+import type { FactCheckDiffSummary } from '@llmpulse/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "checked": null,
-  "share": null,
-} satisfies FactCheckFixWindow
+  "previousRunId": null,
+  "accuracyDelta": null,
+  "_new": null,
+  "persists": null,
+  "resolved": null,
+} satisfies FactCheckDiffSummary
 
 console.log(example)
 
@@ -27,7 +34,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as FactCheckFixWindow
+const exampleParsed = JSON.parse(exampleJSON) as FactCheckDiffSummary
 console.log(exampleParsed)
 ```
 

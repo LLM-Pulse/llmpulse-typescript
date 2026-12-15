@@ -12,7 +12,6 @@ Name | Type
 `topic` | string
 `severity` | string
 `status` | string
-`fixedAt` | Date
 
 ## Example
 
@@ -27,7 +26,6 @@ const example = {
   "topic": null,
   "severity": null,
   "status": null,
-  "fixedAt": null,
 } satisfies FactCheckFindingFields
 
 console.log(example)

@@ -8,8 +8,7 @@ Name | Type
 ------------ | -------------
 `projectId` | number
 `enabled` | boolean
-`from` | Date
-`to` | Date
+`runId` | number
 `filters` | [FactCheckFindingsResponseFilters](FactCheckFindingsResponseFilters.md)
 `page` | number
 `perPage` | number
@@ -26,8 +25,7 @@ import type { FactCheckFindingsResponse } from '@llmpulse/sdk'
 const example = {
   "projectId": null,
   "enabled": null,
-  "from": null,
-  "to": null,
+  "runId": null,
   "filters": null,
   "page": null,
   "perPage": null,

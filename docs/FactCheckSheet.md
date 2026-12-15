@@ -14,6 +14,7 @@ Name | Type
 `checksUntil` | Date
 `collection` | [FactCheckSheetCollection](FactCheckSheetCollection.md)
 `facts` | number
+`runs` | number
 `answersChecked` | number
 `errors` | number
 `createdAt` | Date
@@ -34,6 +35,7 @@ const example = {
   "checksUntil": null,
   "collection": null,
   "facts": null,
+  "runs": null,
   "answersChecked": null,
   "errors": null,
   "createdAt": null,

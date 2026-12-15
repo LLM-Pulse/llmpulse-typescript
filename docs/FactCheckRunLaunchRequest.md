@@ -1,25 +1,28 @@
 
-# FactCheckSummaryResponseFirstCheck
+# FactCheckRunLaunchRequest
 
-Answers checked so far out of every answer queued, project-wide (the fact sheet\'s alone with fact_sheet_id)
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`checked` | number
-`total` | number
+`projectId` | number
+`mode` | string
+`factSheetId` | number
+`refreshFacts` | boolean
 
 ## Example
 
 ```typescript
-import type { FactCheckSummaryResponseFirstCheck } from '@llmpulse/sdk'
+import type { FactCheckRunLaunchRequest } from '@llmpulse/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "checked": null,
-  "total": null,
-} satisfies FactCheckSummaryResponseFirstCheck
+  "projectId": null,
+  "mode": null,
+  "factSheetId": null,
+  "refreshFacts": null,
+} satisfies FactCheckRunLaunchRequest
 
 console.log(example)
 
@@ -28,7 +31,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as FactCheckSummaryResponseFirstCheck
+const exampleParsed = JSON.parse(exampleJSON) as FactCheckRunLaunchRequest
 console.log(exampleParsed)
 ```
 

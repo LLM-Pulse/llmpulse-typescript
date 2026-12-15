@@ -12,11 +12,10 @@ Name | Type
 `topic` | string
 `severity` | string
 `status` | string
-`fixedAt` | Date
 `projectId` | number
+`runId` | number
 `factSheet` | [FactCheckSheetRef](FactCheckSheetRef.md)
-`from` | Date
-`to` | Date
+`diffStatus` | string
 `explanation` | string
 `evidenceQuote` | string
 `evidenceUrl` | string
@@ -31,9 +30,6 @@ Name | Type
 `examples` | [Array&lt;FactCheckFindingResponseAllOfExamples&gt;](FactCheckFindingResponseAllOfExamples.md)
 `pagesChecked` | boolean
 `pages` | [Array&lt;FactCheckFindingResponseAllOfPages&gt;](FactCheckFindingResponseAllOfPages.md)
-`granularity` | string
-`series` | [Array&lt;FactCheckSeriesPoint&gt;](FactCheckSeriesPoint.md)
-`fixImpact` | [FactCheckFindingResponseAllOfFixImpact](FactCheckFindingResponseAllOfFixImpact.md)
 `appUrl` | string
 `requestId` | string
 
@@ -50,11 +46,10 @@ const example = {
   "topic": null,
   "severity": null,
   "status": null,
-  "fixedAt": null,
   "projectId": null,
+  "runId": null,
   "factSheet": null,
-  "from": null,
-  "to": null,
+  "diffStatus": null,
   "explanation": null,
   "evidenceQuote": null,
   "evidenceUrl": null,
@@ -69,9 +64,6 @@ const example = {
   "examples": null,
   "pagesChecked": null,
   "pages": null,
-  "granularity": null,
-  "series": null,
-  "fixImpact": null,
   "appUrl": null,
   "requestId": null,
 } satisfies FactCheckFindingResponse

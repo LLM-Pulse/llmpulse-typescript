@@ -1,7 +1,6 @@
 
 # FactCheckFindingResponseAllOfFact
 
-The fact it contradicts; null when the finding has none
 
 ## Properties
 

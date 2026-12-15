@@ -1,25 +1,26 @@
 
-# FactCheckFindingResponseAllOfFixImpact
+# FactCheckRunsResponseFilters
 
-Once marked fixed, how often answers repeated it in the 30 days before the fix and since
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`before` | [FactCheckFixWindow](FactCheckFixWindow.md)
-`after` | [FactCheckFixWindow](FactCheckFixWindow.md)
+`mode` | string
+`status` | string
+`factSheetId` | number
 
 ## Example
 
 ```typescript
-import type { FactCheckFindingResponseAllOfFixImpact } from '@llmpulse/sdk'
+import type { FactCheckRunsResponseFilters } from '@llmpulse/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "before": null,
-  "after": null,
-} satisfies FactCheckFindingResponseAllOfFixImpact
+  "mode": null,
+  "status": null,
+  "factSheetId": null,
+} satisfies FactCheckRunsResponseFilters
 
 console.log(example)
 
@@ -28,7 +29,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as FactCheckFindingResponseAllOfFixImpact
+const exampleParsed = JSON.parse(exampleJSON) as FactCheckRunsResponseFilters
 console.log(exampleParsed)
 ```
 

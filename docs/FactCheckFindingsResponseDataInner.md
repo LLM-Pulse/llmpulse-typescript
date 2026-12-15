@@ -12,7 +12,8 @@ Name | Type
 `topic` | string
 `severity` | string
 `status` | string
-`fixedAt` | Date
+`runId` | number
+`diffStatus` | string
 `answers` | number
 `share` | number
 `lastSeenAt` | Date
@@ -33,7 +34,8 @@ const example = {
   "topic": null,
   "severity": null,
   "status": null,
-  "fixedAt": null,
+  "runId": null,
+  "diffStatus": null,
   "answers": null,
   "share": null,
   "lastSeenAt": null,
