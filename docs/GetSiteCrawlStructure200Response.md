@@ -11,6 +11,9 @@ Name | Type
 `section` | string
 `summary` | object
 `robotsDiff` | object
+`languages` | Array&lt;object&gt;
+`nearClusters` | Array&lt;object&gt;
+`sampledItems` | Array&lt;object&gt;
 `total` | number
 `data` | Array&lt;object&gt;
 `requestId` | string
@@ -27,6 +30,9 @@ const example = {
   "section": null,
   "summary": null,
   "robotsDiff": null,
+  "languages": null,
+  "nearClusters": null,
+  "sampledItems": null,
   "total": null,
   "data": null,
   "requestId": null,

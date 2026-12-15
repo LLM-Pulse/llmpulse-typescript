@@ -1069,7 +1069,7 @@ example().catch(console.error);
 
 ## getSiteCrawlStructure
 
-> GetSiteCrawlStructure200Response getSiteCrawlStructure(id, projectId, section, logsDays, limit, offset, output)
+> GetSiteCrawlStructure200Response getSiteCrawlStructure(id, projectId, section, compareRunId, logsDays, limit, offset, output)
 
 Get Site Crawler structure report
 
@@ -1097,8 +1097,10 @@ async function example() {
     id: id_example,
     // number | Project ID
     projectId: 56,
-    // 'robots' | 'query_params' | 'sitemaps' | 'canonicals' | 'redirects' | 'duplicates' | 'js_parity' (optional)
+    // 'robots' | 'query_params' | 'sitemaps' | 'canonicals' | 'redirects' | 'duplicates' | 'hreflang' | 'js_parity' (optional)
     section: section_example,
+    // string (optional)
+    compareRunId: compareRunId_example,
     // number (optional)
     logsDays: 56,
     // number (optional)
@@ -1128,7 +1130,8 @@ example().catch(console.error);
 |------------- | ------------- | ------------- | -------------|
 | **id** | `string` |  | [Defaults to `undefined`] |
 | **projectId** | `number` | Project ID | [Defaults to `undefined`] |
-| **section** | `robots`, `query_params`, `sitemaps`, `canonicals`, `redirects`, `duplicates`, `js_parity` |  | [Optional] [Defaults to `&#39;robots&#39;`] [Enum: robots, query_params, sitemaps, canonicals, redirects, duplicates, js_parity] |
+| **section** | `robots`, `query_params`, `sitemaps`, `canonicals`, `redirects`, `duplicates`, `hreflang`, `js_parity` |  | [Optional] [Defaults to `&#39;robots&#39;`] [Enum: robots, query_params, sitemaps, canonicals, redirects, duplicates, hreflang, js_parity] |
+| **compareRunId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **logsDays** | `number` |  | [Optional] [Defaults to `30`] |
 | **limit** | `number` |  | [Optional] [Defaults to `50`] |
 | **offset** | `number` |  | [Optional] [Defaults to `0`] |

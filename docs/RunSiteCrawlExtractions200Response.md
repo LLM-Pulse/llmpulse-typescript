@@ -11,6 +11,7 @@ Name | Type
 `ok` | boolean
 `pagesScanned` | number
 `matchesExtracted` | number
+`matchesBySlug` | object
 `rowsWritten` | number
 `artifactKey` | string
 `samples` | Array&lt;object&gt;
@@ -28,6 +29,7 @@ const example = {
   "ok": null,
   "pagesScanned": null,
   "matchesExtracted": null,
+  "matchesBySlug": null,
   "rowsWritten": null,
   "artifactKey": null,
   "samples": null,

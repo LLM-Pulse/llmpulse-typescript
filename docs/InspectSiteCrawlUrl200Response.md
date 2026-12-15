@@ -16,6 +16,8 @@ Name | Type
 `logsByBot` | Array&lt;object&gt;
 `aiCitations` | object
 `hasHtmlArchive` | boolean
+`jsParity` | object
+`crux` | object
 `requestId` | string
 
 ## Example
@@ -35,6 +37,8 @@ const example = {
   "logsByBot": null,
   "aiCitations": null,
   "hasHtmlArchive": null,
+  "jsParity": null,
+  "crux": null,
   "requestId": null,
 } satisfies InspectSiteCrawlUrl200Response
 

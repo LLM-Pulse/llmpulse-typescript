@@ -12,7 +12,7 @@ Name | Type
 `limit` | number
 `offset` | number
 `queryMs` | number
-`compiledFilters` | Array&lt;object&gt;
+`compiledFilters` | Array&lt;string&gt;
 `data` | Array&lt;object&gt;
 `requestId` | string
 

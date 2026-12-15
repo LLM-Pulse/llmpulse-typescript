@@ -11,8 +11,12 @@ Name | Type
 `fileFormat` | string
 `filterGroups` | Array&lt;Array&lt;object&gt;&gt;
 `preset` | string
+`issueCode` | string
 `search` | string
+`dimensionId` | number
+`segment` | string
 `select` | Array&lt;string&gt;
+`includeExtractions` | boolean
 `inline` | boolean
 
 ## Example
@@ -27,8 +31,12 @@ const example = {
   "fileFormat": null,
   "filterGroups": null,
   "preset": null,
+  "issueCode": null,
   "search": null,
+  "dimensionId": null,
+  "segment": null,
   "select": null,
+  "includeExtractions": null,
   "inline": null,
 } satisfies CreateSiteCrawlExportRequest
 

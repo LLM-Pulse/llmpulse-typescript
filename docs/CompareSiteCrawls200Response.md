@@ -11,6 +11,7 @@ Name | Type
 `baseRunId` | number
 `summary` | object
 `deltas` | object
+`transitions` | Array&lt;object&gt;
 `statusTransitions` | Array&lt;object&gt;
 `newUrls` | Array&lt;object&gt;
 `removedUrls` | Array&lt;object&gt;
@@ -30,6 +31,7 @@ const example = {
   "baseRunId": null,
   "summary": null,
   "deltas": null,
+  "transitions": null,
   "statusTransitions": null,
   "newUrls": null,
   "removedUrls": null,

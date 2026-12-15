@@ -9,6 +9,7 @@ Name | Type
 `projectId` | number
 `filterGroups` | Array&lt;Array&lt;object&gt;&gt;
 `preset` | string
+`issueCode` | string
 `nlQuery` | string
 `search` | string
 `dimensionId` | number
@@ -30,6 +31,7 @@ const example = {
   "projectId": null,
   "filterGroups": null,
   "preset": null,
+  "issueCode": null,
   "nlQuery": null,
   "search": null,
   "dimensionId": null,

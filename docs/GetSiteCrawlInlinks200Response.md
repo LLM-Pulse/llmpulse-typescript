@@ -9,6 +9,8 @@ Name | Type
 `projectId` | number
 `runId` | number
 `total` | number
+`totalInlinksUnique` | number
+`isCappedSample` | boolean
 `data` | Array&lt;object&gt;
 `requestId` | string
 
@@ -22,6 +24,8 @@ const example = {
   "projectId": null,
   "runId": null,
   "total": null,
+  "totalInlinksUnique": null,
+  "isCappedSample": null,
   "data": null,
   "requestId": null,
 } satisfies GetSiteCrawlInlinks200Response
