@@ -1,4 +1,4 @@
-# @llmpulse/sdk@1.126.0
+# @llmpulse/sdk@1.128.0
 
 A TypeScript SDK client for the api.llmpulse.ai API.
 
@@ -18,7 +18,7 @@ import {
   Configuration,
   AIAgentTrafficApi,
 } from '@llmpulse/sdk';
-import type { CreateUrlSegmentationRequest } from '@llmpulse/sdk';
+import type { CreateAgentTrafficExportRequest } from '@llmpulse/sdk';
 
 async function example() {
   console.log("🚀 Testing @llmpulse/sdk SDK...");
@@ -29,12 +29,12 @@ async function example() {
   const api = new AIAgentTrafficApi(config);
 
   const body = {
-    // UrlSegmentationCreateRequest
-    urlSegmentationCreateRequest: ...,
-  } satisfies CreateUrlSegmentationRequest;
+    // AgentTrafficExportCreateRequest
+    agentTrafficExportCreateRequest: ...,
+  } satisfies CreateAgentTrafficExportRequest;
 
   try {
-    const data = await api.createUrlSegmentation(body);
+    const data = await api.createAgentTrafficExport(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -54,9 +54,13 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 | Class | Method | HTTP request | Description
 | ----- | ------ | ------------ | -------------
+*AIAgentTrafficApi* | [**createAgentTrafficExport**](docs/AIAgentTrafficApi.md#createagenttrafficexport) | **POST** /agent_traffic/exports | Create an Agent Analytics bulk export (Scale plan or above)
 *AIAgentTrafficApi* | [**createUrlSegmentation**](docs/AIAgentTrafficApi.md#createurlsegmentation) | **POST** /url_segmentations | Create a Shared URL Segmentation (Scale plan or above)
 *AIAgentTrafficApi* | [**deleteUrlSegmentation**](docs/AIAgentTrafficApi.md#deleteurlsegmentation) | **DELETE** /url_segmentations/{id} | Delete a Shared URL Segmentation (Scale plan or above)
 *AIAgentTrafficApi* | [**getAgentTraffic**](docs/AIAgentTrafficApi.md#getagenttraffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above)
+*AIAgentTrafficApi* | [**getAgentTrafficDiagnostics**](docs/AIAgentTrafficApi.md#getagenttrafficdiagnostics) | **GET** /agent_traffic/diagnostics | Agent crawl diagnostics &amp; waste audit (Scale plan or above)
+*AIAgentTrafficApi* | [**getAgentTrafficExport**](docs/AIAgentTrafficApi.md#getagenttrafficexport) | **GET** /agent_traffic/exports/{export_id} | Get an Agent Analytics export status &amp; download URL (Scale plan or above)
+*AIAgentTrafficApi* | [**getAgentTrafficReferrals**](docs/AIAgentTrafficApi.md#getagenttrafficreferrals) | **GET** /agent_traffic/referrals | Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above)
 *AIAgentTrafficApi* | [**getAgentTrafficSegments**](docs/AIAgentTrafficApi.md#getagenttrafficsegments) | **GET** /agent_traffic/segments | Segmented AI bot &amp; crawler traffic (Scale plan or above)
 *AIAgentTrafficApi* | [**getAiTraffic**](docs/AIAgentTrafficApi.md#getaitraffic) | **GET** /metrics/ai_traffic | AI referral traffic (Scale plan or above)
 *AIAgentTrafficApi* | [**getWebAnalyticsSchema**](docs/AIAgentTrafficApi.md#getwebanalyticsschema) | **GET** /web_analytics/schema | Web analytics query format (Growth+)
@@ -229,8 +233,8 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 *SiteCrawlerApi* | [**inspectSiteCrawlUrl**](docs/SiteCrawlerApi.md#inspectsitecrawlurl) | **GET** /site_crawls/{id}/url | Inspect a single crawled URL (360-degree dossier)
 *SiteCrawlerApi* | [**listSiteCrawlExtractions**](docs/SiteCrawlerApi.md#listsitecrawlextractions) | **GET** /site_crawl_extractions | List custom Site Crawler extractions
 *SiteCrawlerApi* | [**listSiteCrawls**](docs/SiteCrawlerApi.md#listsitecrawls) | **GET** /site_crawls | List Site Crawler runs
-*SiteCrawlerApi* | [**querySiteCrawlUrls**](docs/SiteCrawlerApi.md#querysitecrawlurlsoperation) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs in DuckDB
-*SiteCrawlerApi* | [**runSiteCrawlExtractions**](docs/SiteCrawlerApi.md#runsitecrawlextractions) | **POST** /site_crawls/{id}/extractions/run | Re-run custom extractions on 30-day HTML archive
+*SiteCrawlerApi* | [**querySiteCrawlUrls**](docs/SiteCrawlerApi.md#querysitecrawlurlsoperation) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs
+*SiteCrawlerApi* | [**runSiteCrawlExtractions**](docs/SiteCrawlerApi.md#runsitecrawlextractionsoperation) | **POST** /site_crawls/{id}/extractions/run | Re-run custom extractions on 30-day HTML archive
 *SiteCrawlerApi* | [**startSiteCrawl**](docs/SiteCrawlerApi.md#startsitecrawloperation) | **POST** /site_crawls | Start a Site Crawler run
 *SourcesCitationIntelligenceApi* | [**addUrlListEntries**](docs/SourcesCitationIntelligenceApi.md#addurllistentries) | **POST** /url_lists/{id}/entries | Add entries to a URL list
 *SourcesCitationIntelligenceApi* | [**createUrlList**](docs/SourcesCitationIntelligenceApi.md#createurllist) | **POST** /url_lists | Create a URL list
@@ -281,6 +285,20 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [AdsTotals](docs/AdsTotals.md)
 - [AgentBot](docs/AgentBot.md)
 - [AgentBotsResponse](docs/AgentBotsResponse.md)
+- [AgentTrafficDiagnosticsResponse](docs/AgentTrafficDiagnosticsResponse.md)
+- [AgentTrafficDiagnosticsResponseCacheStatusesInner](docs/AgentTrafficDiagnosticsResponseCacheStatusesInner.md)
+- [AgentTrafficDiagnosticsResponseContentTypesInner](docs/AgentTrafficDiagnosticsResponseContentTypesInner.md)
+- [AgentTrafficDiagnosticsResponseHttpMethodsInner](docs/AgentTrafficDiagnosticsResponseHttpMethodsInner.md)
+- [AgentTrafficDiagnosticsResponseStatusCodesInner](docs/AgentTrafficDiagnosticsResponseStatusCodesInner.md)
+- [AgentTrafficDiagnosticsResponseTopSlowUrlsInner](docs/AgentTrafficDiagnosticsResponseTopSlowUrlsInner.md)
+- [AgentTrafficDiagnosticsResponseTtfbDistributionInner](docs/AgentTrafficDiagnosticsResponseTtfbDistributionInner.md)
+- [AgentTrafficDiagnosticsResponseVerificationMethodsInner](docs/AgentTrafficDiagnosticsResponseVerificationMethodsInner.md)
+- [AgentTrafficDiagnosticsResponseWasteScorecard](docs/AgentTrafficDiagnosticsResponseWasteScorecard.md)
+- [AgentTrafficExportCreateRequest](docs/AgentTrafficExportCreateRequest.md)
+- [AgentTrafficExportResponse](docs/AgentTrafficExportResponse.md)
+- [AgentTrafficReferralOperator](docs/AgentTrafficReferralOperator.md)
+- [AgentTrafficReferralsResponse](docs/AgentTrafficReferralsResponse.md)
+- [AgentTrafficReferralsResponseTotals](docs/AgentTrafficReferralsResponseTotals.md)
 - [AgentTrafficResponse](docs/AgentTrafficResponse.md)
 - [AgentTrafficSegmentSummary](docs/AgentTrafficSegmentSummary.md)
 - [AgentTrafficSegmentsDimension](docs/AgentTrafficSegmentsDimension.md)
@@ -686,6 +704,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [RevokeApiKey200Response](docs/RevokeApiKey200Response.md)
 - [RevokeTeamInvitation200Response](docs/RevokeTeamInvitation200Response.md)
 - [RunSiteCrawlExtractions200Response](docs/RunSiteCrawlExtractions200Response.md)
+- [RunSiteCrawlExtractionsRequest](docs/RunSiteCrawlExtractionsRequest.md)
 - [SampleWebhookPayloads200Response](docs/SampleWebhookPayloads200Response.md)
 - [SampleWebhookPayloads200ResponseDataInner](docs/SampleWebhookPayloads200ResponseDataInner.md)
 - [SearchConsoleAiComparisonPageRow](docs/SearchConsoleAiComparisonPageRow.md)
@@ -862,8 +881,8 @@ This TypeScript SDK client supports the [Fetch API](https://fetch.spec.whatwg.or
 and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.126.0`
-- Package version: `1.126.0`
+- API version: `1.128.0`
+- Package version: `1.128.0`
 - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

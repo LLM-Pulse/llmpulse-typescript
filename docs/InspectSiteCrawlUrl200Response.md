@@ -16,6 +16,7 @@ Name | Type
 `logsByBot` | Array&lt;object&gt;
 `aiCitations` | object
 `hasHtmlArchive` | boolean
+`hasRenderedHtml` | boolean
 `jsParity` | object
 `crux` | object
 `requestId` | string
@@ -37,6 +38,7 @@ const example = {
   "logsByBot": null,
   "aiCitations": null,
   "hasHtmlArchive": null,
+  "hasRenderedHtml": null,
   "jsParity": null,
   "crux": null,
   "requestId": null,

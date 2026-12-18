@@ -21,8 +21,8 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 | [**inspectSiteCrawlUrl**](SiteCrawlerApi.md#inspectsitecrawlurl) | **GET** /site_crawls/{id}/url | Inspect a single crawled URL (360-degree dossier) |
 | [**listSiteCrawlExtractions**](SiteCrawlerApi.md#listsitecrawlextractions) | **GET** /site_crawl_extractions | List custom Site Crawler extractions |
 | [**listSiteCrawls**](SiteCrawlerApi.md#listsitecrawls) | **GET** /site_crawls | List Site Crawler runs |
-| [**querySiteCrawlUrls**](SiteCrawlerApi.md#querysitecrawlurlsoperation) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs in DuckDB |
-| [**runSiteCrawlExtractions**](SiteCrawlerApi.md#runsitecrawlextractions) | **POST** /site_crawls/{id}/extractions/run | Re-run custom extractions on 30-day HTML archive |
+| [**querySiteCrawlUrls**](SiteCrawlerApi.md#querysitecrawlurlsoperation) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs |
+| [**runSiteCrawlExtractions**](SiteCrawlerApi.md#runsitecrawlextractionsoperation) | **POST** /site_crawls/{id}/extractions/run | Re-run custom extractions on 30-day HTML archive |
 | [**startSiteCrawl**](SiteCrawlerApi.md#startsitecrawloperation) | **POST** /site_crawls | Start a Site Crawler run |
 
 
@@ -187,7 +187,7 @@ example().catch(console.error);
 
 Create a Site Crawler bulk export
 
-Creates an async (or inline for small files) DuckDB export uploaded to EU R2.
+Creates an async (or inline for small files) bulk export in Parquet or gzipped CSV format.
 
 ### Example
 
@@ -406,7 +406,7 @@ example().catch(console.error);
 
 Get a Site Crawler run summary
 
-Returns the complete summary for one crawl run (or &#x60;latest&#x60;), including category Health Scores, robots.txt diff and optional DuckDB overview distributions.
+Returns the complete summary for one crawl run (or &#x60;latest&#x60;), including category Health Scores, robots.txt diff and optional overview distributions.
 
 ### Example
 
@@ -486,7 +486,7 @@ example().catch(console.error);
 
 Get Site Crawler export status &amp; download URL
 
-Returns the current status, row count, file size and a fresh presigned EU R2 download URL for an export.
+Returns the current status, row count, file size and a fresh download URL for an export.
 
 ### Example
 
@@ -563,7 +563,7 @@ example().catch(console.error);
 
 List internal body inlinks for a URL
 
-Lists internal body inlinks to a target URL from &#x60;inlinks.parquet&#x60;. Supports &#x60;output&#x3D;flat&#x60; and &#x60;output&#x3D;csv&#x60;.
+Lists internal body inlinks pointing to a target URL. Supports &#x60;output&#x3D;flat&#x60; and &#x60;output&#x3D;csv&#x60;.
 
 ### Example
 
@@ -747,7 +747,7 @@ example().catch(console.error);
 
 Get live Site Crawler telemetry
 
-Returns a real-time telemetry snapshot from the Rust crawler / Redis with zero Postgres write overhead.
+Returns a real-time telemetry snapshot for an active or recently finished crawl run.
 
 ### Example
 
@@ -821,7 +821,7 @@ example().catch(console.error);
 
 Get Crawl x Logs cross-join report
 
-Cross-joins the crawl\&#39;s &#x60;pages.parquet&#x60; with Agent Analytics server logs on &#x60;url_hash&#x60; inside DuckDB.
+Cross-joins crawled pages with Agent Analytics server logs to measure bot coverage, crawl waste and orphan URLs.
 
 ### Example
 
@@ -897,11 +897,11 @@ example().catch(console.error);
 
 ## getSiteCrawlPageContent
 
-> GetSiteCrawlPageContent200Response getSiteCrawlPageContent(id, projectId, urlId, path, contentFormat, maxChars, compareRunId)
+> GetSiteCrawlPageContent200Response getSiteCrawlPageContent(id, projectId, urlId, path, contentFormat, source, diffMode, maxChars, compareRunId)
 
 Fetch archived page Markdown or HTML (+ optional diff)
 
-Reads a single crawled page from the 30-day zstd-compressed EU R2 HTML archive via HTTP Range request, returning clean Markdown (&#x60;content_format&#x3D;markdown&#x60;) or HTML, plus an optional unified diff against &#x60;compare_run_id&#x60;.
+Reads a single crawled page from the 30-day HTML archive (&#x60;source&#x3D;raw&#x60; or &#x60;source&#x3D;rendered&#x60;), returning clean Markdown (&#x60;content_format&#x3D;markdown&#x60;) or HTML, plus an optional unified diff against &#x60;compare_run_id&#x60; (&#x60;diff_mode&#x3D;previous_run&#x60;) or between raw HTTP and JavaScript-rendered HTML (&#x60;diff_mode&#x3D;raw_vs_rendered&#x60;).
 
 ### Example
 
@@ -931,6 +931,10 @@ async function example() {
     path: path_example,
     // 'markdown' | 'html' (optional)
     contentFormat: contentFormat_example,
+    // 'raw' | 'rendered' (optional)
+    source: source_example,
+    // 'previous_run' | 'raw_vs_rendered' (optional)
+    diffMode: diffMode_example,
     // number (optional)
     maxChars: 56,
     // string (optional)
@@ -959,6 +963,8 @@ example().catch(console.error);
 | **urlId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **path** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **contentFormat** | `markdown`, `html` |  | [Optional] [Defaults to `&#39;markdown&#39;`] [Enum: markdown, html] |
+| **source** | `raw`, `rendered` |  | [Optional] [Defaults to `&#39;raw&#39;`] [Enum: raw, rendered] |
+| **diffMode** | `previous_run`, `raw_vs_rendered` |  | [Optional] [Defaults to `undefined`] [Enum: previous_run, raw_vs_rendered] |
 | **maxChars** | `number` |  | [Optional] [Defaults to `12000`] |
 | **compareRunId** | `string` |  | [Optional] [Defaults to `undefined`] |
 
@@ -990,7 +996,7 @@ example().catch(console.error);
 
 Get Site Crawler metrics by URL Segment
 
-Evaluates a project\&#39;s Shared URL Segmentation dimension against the crawl run in DuckDB. Supports &#x60;output&#x3D;flat&#x60; and &#x60;output&#x3D;csv&#x60;.
+Evaluates a project\&#39;s Shared URL Segmentation dimension against the crawl run. Supports &#x60;output&#x3D;flat&#x60; and &#x60;output&#x3D;csv&#x60;.
 
 ### Example
 
@@ -1400,9 +1406,9 @@ example().catch(console.error);
 
 > QuerySiteCrawlUrls200Response querySiteCrawlUrls(id, querySiteCrawlUrlsRequest, output)
 
-Query crawled URLs in DuckDB
+Query crawled URLs
 
-Read-only POST endpoint that queries crawled URLs in DuckDB using structured AND/OR filters, presets, or natural-language queries. Supports &#x60;output&#x3D;flat&#x60; and &#x60;output&#x3D;csv&#x60;.
+Read-only POST endpoint that queries crawled URLs using structured AND/OR filters, presets, or natural-language queries. Supports &#x60;output&#x3D;flat&#x60; and &#x60;output&#x3D;csv&#x60;.
 
 ### Example
 
@@ -1475,11 +1481,11 @@ example().catch(console.error);
 
 ## runSiteCrawlExtractions
 
-> RunSiteCrawlExtractions200Response runSiteCrawlExtractions(id, sendCustomReportRequest)
+> RunSiteCrawlExtractions200Response runSiteCrawlExtractions(id, runSiteCrawlExtractionsRequest)
 
 Re-run custom extractions on 30-day HTML archive
 
-Scans archived HTML bundles in EU R2 for the crawl run and regenerates &#x60;custom_extracts.parquet&#x60;.
+Scans archived raw or JavaScript-rendered HTML snapshots (&#x60;source&#x3D;raw|rendered&#x60;) for the crawl run and regenerates custom extraction results.
 
 ### Example
 
@@ -1488,7 +1494,7 @@ import {
   Configuration,
   SiteCrawlerApi,
 } from '@llmpulse/sdk';
-import type { RunSiteCrawlExtractionsRequest } from '@llmpulse/sdk';
+import type { RunSiteCrawlExtractionsOperationRequest } from '@llmpulse/sdk';
 
 async function example() {
   console.log("🚀 Testing @llmpulse/sdk SDK...");
@@ -1501,9 +1507,9 @@ async function example() {
   const body = {
     // string
     id: id_example,
-    // SendCustomReportRequest
-    sendCustomReportRequest: ...,
-  } satisfies RunSiteCrawlExtractionsRequest;
+    // RunSiteCrawlExtractionsRequest
+    runSiteCrawlExtractionsRequest: ...,
+  } satisfies RunSiteCrawlExtractionsOperationRequest;
 
   try {
     const data = await api.runSiteCrawlExtractions(body);
@@ -1523,7 +1529,7 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | `string` |  | [Defaults to `undefined`] |
-| **sendCustomReportRequest** | [SendCustomReportRequest](SendCustomReportRequest.md) |  | |
+| **runSiteCrawlExtractionsRequest** | [RunSiteCrawlExtractionsRequest](RunSiteCrawlExtractionsRequest.md) |  | |
 
 ### Return type
 
@@ -1553,7 +1559,7 @@ example().catch(console.error);
 
 Start a Site Crawler run
 
-Starts a new Site Crawler run for the project in &#x60;standard&#x60;, &#x60;list&#x60;, or &#x60;sitemap_only&#x60; mode. Pass &#x60;dry_run: true&#x60; to validate monthly crawl envelope usage and RPS caps without starting a crawl.
+Starts a new Site Crawler run for the project in &#x60;standard&#x60;, &#x60;list&#x60;, or &#x60;sitemap_only&#x60; mode with optional JavaScript rendering (&#x60;render_mode&#x60;: &#x60;off&#x60;, &#x60;smart&#x60;, or &#x60;full&#x60;). Pass &#x60;dry_run: true&#x60; to validate monthly crawl envelope usage and RPS caps without starting a crawl.
 
 ### Example
 

@@ -9,6 +9,8 @@ Name | Type
 `projectId` | number
 `dryRun` | boolean
 `mode` | string
+`renderMode` | string
+`maxRenderedUrls` | number
 `startUrl` | string
 `maxUrls` | number
 `maxDepth` | number
@@ -37,6 +39,8 @@ const example = {
   "projectId": null,
   "dryRun": null,
   "mode": null,
+  "renderMode": null,
+  "maxRenderedUrls": null,
   "startUrl": null,
   "maxUrls": null,
   "maxDepth": null,

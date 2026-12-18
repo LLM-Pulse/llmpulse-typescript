@@ -4,9 +4,13 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**createAgentTrafficExport**](AIAgentTrafficApi.md#createagenttrafficexport) | **POST** /agent_traffic/exports | Create an Agent Analytics bulk export (Scale plan or above) |
 | [**createUrlSegmentation**](AIAgentTrafficApi.md#createurlsegmentation) | **POST** /url_segmentations | Create a Shared URL Segmentation (Scale plan or above) |
 | [**deleteUrlSegmentation**](AIAgentTrafficApi.md#deleteurlsegmentation) | **DELETE** /url_segmentations/{id} | Delete a Shared URL Segmentation (Scale plan or above) |
 | [**getAgentTraffic**](AIAgentTrafficApi.md#getagenttraffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above) |
+| [**getAgentTrafficDiagnostics**](AIAgentTrafficApi.md#getagenttrafficdiagnostics) | **GET** /agent_traffic/diagnostics | Agent crawl diagnostics &amp; waste audit (Scale plan or above) |
+| [**getAgentTrafficExport**](AIAgentTrafficApi.md#getagenttrafficexport) | **GET** /agent_traffic/exports/{export_id} | Get an Agent Analytics export status &amp; download URL (Scale plan or above) |
+| [**getAgentTrafficReferrals**](AIAgentTrafficApi.md#getagenttrafficreferrals) | **GET** /agent_traffic/referrals | Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above) |
 | [**getAgentTrafficSegments**](AIAgentTrafficApi.md#getagenttrafficsegments) | **GET** /agent_traffic/segments | Segmented AI bot &amp; crawler traffic (Scale plan or above) |
 | [**getAiTraffic**](AIAgentTrafficApi.md#getaitraffic) | **GET** /metrics/ai_traffic | AI referral traffic (Scale plan or above) |
 | [**getWebAnalyticsSchema**](AIAgentTrafficApi.md#getwebanalyticsschema) | **GET** /web_analytics/schema | Web analytics query format (Growth+) |
@@ -17,6 +21,80 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 | [**queryWebAnalytics**](AIAgentTrafficApi.md#querywebanalyticsoperation) | **POST** /web_analytics/query | Live web analytics query (Growth+) |
 | [**updateUrlSegmentation**](AIAgentTrafficApi.md#updateurlsegmentation) | **PATCH** /url_segmentations/{id} | Update a Shared URL Segmentation (Scale plan or above) |
 
+
+
+## createAgentTrafficExport
+
+> AgentTrafficExportResponse createAgentTrafficExport(agentTrafficExportCreateRequest)
+
+Create an Agent Analytics bulk export (Scale plan or above)
+
+Creates an Agent Analytics bulk export in EU R2 storage (csv.gz, csv, or Enterprise-only parquet) across 6 datasets (per_url, bots_summary, segments_breakdown, crawl_x_logs, diagnostics_waste, referrals_ratio). Self-Serve accounts export up to 14 days and Googlebot + OAI-SearchBot in csv.gz/csv; Enterprise unlocks all 47 bots, 180 days, parquet, and crawl_x_logs. Requires a read_write API key and the Scale plan or above.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AIAgentTrafficApi,
+} from '@llmpulse/sdk';
+import type { CreateAgentTrafficExportRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AIAgentTrafficApi(config);
+
+  const body = {
+    // AgentTrafficExportCreateRequest
+    agentTrafficExportCreateRequest: ...,
+  } satisfies CreateAgentTrafficExportRequest;
+
+  try {
+    const data = await api.createAgentTrafficExport(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **agentTrafficExportCreateRequest** | [AgentTrafficExportCreateRequest](AgentTrafficExportCreateRequest.md) |  | |
+
+### Return type
+
+[**AgentTrafficExportResponse**](AgentTrafficExportResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Export created |  -  |
+| **403** | API key lacks write permission |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
 ## createUrlSegmentation
@@ -263,6 +341,278 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## getAgentTrafficDiagnostics
+
+> AgentTrafficDiagnosticsResponse getAgentTrafficDiagnostics(projectId, range, from, to, bot, botCategory, host, dimension, segment, verifiedOnly, granularity)
+
+Agent crawl diagnostics &amp; waste audit (Scale plan or above)
+
+Crawl health diagnostics for AI bots and search crawlers: waste scorecard (2xx/3xx/4xx/5xx), exact HTTP status codes, bot verification breakdown (RFC 9421, IP CIDR, edge, unverified), TTFB latency histogram, content-type buckets, cache statuses, HTTP methods, and slowest URLs. Requires the Scale plan or above and a connected or imported agent traffic source.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AIAgentTrafficApi,
+} from '@llmpulse/sdk';
+import type { GetAgentTrafficDiagnosticsRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AIAgentTrafficApi(config);
+
+  const body = {
+    // number | Project ID
+    projectId: 56,
+    // number | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
+    range: 56,
+    // Date (optional)
+    from: 2013-10-20T19:20:30+01:00,
+    // Date | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
+    to: 2013-10-20T19:20:30+01:00,
+    // string | Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot). (optional)
+    bot: bot_example,
+    // 'ai_crawler' | 'ai_assistant' | 'ai_search' | 'reference' | Filter by bot intent category. (optional)
+    botCategory: botCategory_example,
+    // string | Filter by exact host. (optional)
+    host: host_example,
+    // string | Optional Shared URL segmentation dimension slug. (optional)
+    dimension: dimension_example,
+    // string | Optional segment slug filter within the dimension. (optional)
+    segment: segment_example,
+    // boolean | Only include requests verified as authentic crawlers. (optional)
+    verifiedOnly: true,
+    // 'day' | 'week' | 'month' (optional)
+    granularity: granularity_example,
+  } satisfies GetAgentTrafficDiagnosticsRequest;
+
+  try {
+    const data = await api.getAgentTrafficDiagnostics(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **projectId** | `number` | Project ID | [Defaults to `undefined`] |
+| **range** | `number` | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [Optional] [Defaults to `undefined`] |
+| **from** | `Date` |  | [Optional] [Defaults to `undefined`] |
+| **to** | `Date` | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. | [Optional] [Defaults to `undefined`] |
+| **bot** | `string` | Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot). | [Optional] [Defaults to `undefined`] |
+| **botCategory** | `ai_crawler`, `ai_assistant`, `ai_search`, `reference` | Filter by bot intent category. | [Optional] [Defaults to `undefined`] [Enum: ai_crawler, ai_assistant, ai_search, reference] |
+| **host** | `string` | Filter by exact host. | [Optional] [Defaults to `undefined`] |
+| **dimension** | `string` | Optional Shared URL segmentation dimension slug. | [Optional] [Defaults to `undefined`] |
+| **segment** | `string` | Optional segment slug filter within the dimension. | [Optional] [Defaults to `undefined`] |
+| **verifiedOnly** | `boolean` | Only include requests verified as authentic crawlers. | [Optional] [Defaults to `false`] |
+| **granularity** | `day`, `week`, `month` |  | [Optional] [Defaults to `undefined`] [Enum: day, week, month] |
+
+### Return type
+
+[**AgentTrafficDiagnosticsResponse**](AgentTrafficDiagnosticsResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Agent crawl health diagnostics |  -  |
+| **403** | Endpoint requires a higher plan tier |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getAgentTrafficExport
+
+> AgentTrafficExportResponse getAgentTrafficExport(projectId, exportId)
+
+Get an Agent Analytics export status &amp; download URL (Scale plan or above)
+
+Returns the status, row count, file size, expiry, and a fresh presigned download URL for a completed Agent Analytics export. Requires the Scale plan or above.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AIAgentTrafficApi,
+} from '@llmpulse/sdk';
+import type { GetAgentTrafficExportRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AIAgentTrafficApi(config);
+
+  const body = {
+    // number | Project ID
+    projectId: 56,
+    // string | Export public_id (e.g. aae_...).
+    exportId: exportId_example,
+  } satisfies GetAgentTrafficExportRequest;
+
+  try {
+    const data = await api.getAgentTrafficExport(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **projectId** | `number` | Project ID | [Defaults to `undefined`] |
+| **exportId** | `string` | Export public_id (e.g. aae_...). | [Defaults to `undefined`] |
+
+### Return type
+
+[**AgentTrafficExportResponse**](AgentTrafficExportResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Agent Analytics export metadata and download URL |  -  |
+| **403** | Endpoint requires a higher plan tier |  -  |
+| **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getAgentTrafficReferrals
+
+> AgentTrafficReferralsResponse getAgentTrafficReferrals(projectId, range, from, to, dimension, segment, output)
+
+Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above)
+
+Compares AI bot crawl volume against human referral visits by operator (OpenAI, Anthropic, Perplexity, Google, Bing), combining server-log human referrers and connected GA4 AI referral sessions. Supports output&#x3D;flat and output&#x3D;csv. Requires the Scale plan or above and a connected or imported agent traffic source.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AIAgentTrafficApi,
+} from '@llmpulse/sdk';
+import type { GetAgentTrafficReferralsRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AIAgentTrafficApi(config);
+
+  const body = {
+    // number | Project ID
+    projectId: 56,
+    // number | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
+    range: 56,
+    // Date (optional)
+    from: 2013-10-20T19:20:30+01:00,
+    // Date | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
+    to: 2013-10-20T19:20:30+01:00,
+    // string | Optional Shared URL segmentation dimension slug. (optional)
+    dimension: dimension_example,
+    // string | Optional segment slug filter within the dimension. (optional)
+    segment: segment_example,
+    // 'flat' | 'csv' | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \'flat\' returns the same metadata plus \'columns\' and \'rows\'; \'csv\' returns those rows as text/csv. Errors are always returned as JSON. (optional)
+    output: output_example,
+  } satisfies GetAgentTrafficReferralsRequest;
+
+  try {
+    const data = await api.getAgentTrafficReferrals(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **projectId** | `number` | Project ID | [Defaults to `undefined`] |
+| **range** | `number` | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [Optional] [Defaults to `undefined`] |
+| **from** | `Date` |  | [Optional] [Defaults to `undefined`] |
+| **to** | `Date` | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. | [Optional] [Defaults to `undefined`] |
+| **dimension** | `string` | Optional Shared URL segmentation dimension slug. | [Optional] [Defaults to `undefined`] |
+| **segment** | `string` | Optional segment slug filter within the dimension. | [Optional] [Defaults to `undefined`] |
+| **output** | `flat`, `csv` | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \&#39;flat\&#39; returns the same metadata plus \&#39;columns\&#39; and \&#39;rows\&#39;; \&#39;csv\&#39; returns those rows as text/csv. Errors are always returned as JSON. | [Optional] [Defaults to `undefined`] [Enum: flat, csv] |
+
+### Return type
+
+[**AgentTrafficReferralsResponse**](AgentTrafficReferralsResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Crawl-to-human referral ratio by operator |  -  |
+| **403** | Endpoint requires a higher plan tier |  -  |
+| **404** | Resource not found |  -  |
+| **422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## getAgentTrafficSegments
 
 > AgentTrafficSegmentsResponse getAgentTrafficSegments(projectId, range, from, to, dimension, bot, company, host, path, pathMatch, status, verifiedOnly, activePagesOnly, output)
@@ -311,9 +661,9 @@ async function example() {
     pathMatch: pathMatch_example,
     // '2xx' | '3xx' | '4xx' | '5xx' | Filter to URLs with hits in a specific HTTP status class. (optional)
     status: status_example,
-    // boolean | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). (optional)
+    // boolean | Restrict to requests verified as authentic crawlers. (optional)
     verifiedOnly: true,
-    // boolean | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). (optional)
+    // boolean | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic). (optional)
     activePagesOnly: true,
     // 'flat' | 'csv' | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \'flat\' returns the same metadata plus \'columns\' and \'rows\'; \'csv\' returns those rows as text/csv. Errors are always returned as JSON. (optional)
     output: output_example,
@@ -347,8 +697,8 @@ example().catch(console.error);
 | **path** | `string` | Filter by URL path (substring match by default; exact match when path_match&#x3D;exact). | [Optional] [Defaults to `undefined`] |
 | **pathMatch** | `contains`, `exact` | How to match the path filter. | [Optional] [Defaults to `&#39;contains&#39;`] [Enum: contains, exact] |
 | **status** | `2xx`, `3xx`, `4xx`, `5xx` | Filter to URLs with hits in a specific HTTP status class. | [Optional] [Defaults to `undefined`] [Enum: 2xx, 3xx, 4xx, 5xx] |
-| **verifiedOnly** | `boolean` | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). | [Optional] [Defaults to `false`] |
-| **activePagesOnly** | `boolean` | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). | [Optional] [Defaults to `false`] |
+| **verifiedOnly** | `boolean` | Restrict to requests verified as authentic crawlers. | [Optional] [Defaults to `false`] |
+| **activePagesOnly** | `boolean` | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic). | [Optional] [Defaults to `false`] |
 | **output** | `flat`, `csv` | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \&#39;flat\&#39; returns the same metadata plus \&#39;columns\&#39; and \&#39;rows\&#39;; \&#39;csv\&#39; returns those rows as text/csv. Errors are always returned as JSON. | [Optional] [Defaults to `undefined`] [Enum: flat, csv] |
 
 ### Return type
@@ -534,7 +884,7 @@ example().catch(console.error);
 | **200** | Query format for the connected provider |  -  |
 | **403** | Access forbidden |  -  |
 | **404** | Resource not found |  -  |
-| **503** | Upstream provider unavailable, retry after the number of seconds in the Retry-After header: Google\&#39;s own value when it sent one, otherwise 900 after a quota error and 60 after an outage |  * Retry-After - Seconds to wait before retrying <br>  |
+| **503** | Connected service unavailable, retry after the number of seconds in the Retry-After header: Google\&#39;s own value when it sent one, otherwise 900 after a quota error and 60 after an outage |  * Retry-After - Seconds to wait before retrying <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -666,9 +1016,9 @@ async function example() {
     dimension: dimension_example,
     // string | Filter to a single segment slug within the active dimension (including __other__). (optional)
     segment: segment_example,
-    // boolean | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). (optional)
+    // boolean | Restrict to requests verified as authentic crawlers. (optional)
     verifiedOnly: true,
-    // boolean | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). (optional)
+    // boolean | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic). (optional)
     activePagesOnly: true,
     // 'requests' | 'errors' | 'bytes' | 'avg_ttfb_ms' | 'last_seen' | 'first_seen' | 'day' | Sort field (default requests for aggregated, day for by_day; day is valid only when view=by_day). (optional)
     sort: sort_example,
@@ -712,8 +1062,8 @@ example().catch(console.error);
 | **status** | `2xx`, `3xx`, `4xx`, `5xx` | Filter to URLs with hits in a specific HTTP status class. | [Optional] [Defaults to `undefined`] [Enum: 2xx, 3xx, 4xx, 5xx] |
 | **dimension** | `string` | Shared URL segmentation dimension slug (defaults to the project\&#39;s primary shared dimension; pass none to disable). | [Optional] [Defaults to `undefined`] |
 | **segment** | `string` | Filter to a single segment slug within the active dimension (including __other__). | [Optional] [Defaults to `undefined`] |
-| **verifiedOnly** | `boolean` | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). | [Optional] [Defaults to `false`] |
-| **activePagesOnly** | `boolean` | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). | [Optional] [Defaults to `false`] |
+| **verifiedOnly** | `boolean` | Restrict to requests verified as authentic crawlers. | [Optional] [Defaults to `false`] |
+| **activePagesOnly** | `boolean` | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic). | [Optional] [Defaults to `false`] |
 | **sort** | `requests`, `errors`, `bytes`, `avg_ttfb_ms`, `last_seen`, `first_seen`, `day` | Sort field (default requests for aggregated, day for by_day; day is valid only when view&#x3D;by_day). | [Optional] [Defaults to `undefined`] [Enum: requests, errors, bytes, avg_ttfb_ms, last_seen, first_seen, day] |
 | **sortDir** | `asc`, `desc` | Sort direction. | [Optional] [Defaults to `&#39;desc&#39;`] [Enum: asc, desc] |
 | **page** | `number` |  | [Optional] [Defaults to `1`] |
@@ -967,7 +1317,7 @@ example().catch(console.error);
 | **403** | Access forbidden |  -  |
 | **404** | Resource not found |  -  |
 | **422** | Invalid parameters |  -  |
-| **503** | Upstream provider unavailable, retry after the number of seconds in the Retry-After header: Google\&#39;s own value when it sent one, otherwise 900 after a quota error and 60 after an outage |  * Retry-After - Seconds to wait before retrying <br>  |
+| **503** | Connected service unavailable, retry after the number of seconds in the Retry-After header: Google\&#39;s own value when it sent one, otherwise 900 after a quota error and 60 after an outage |  * Retry-After - Seconds to wait before retrying <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

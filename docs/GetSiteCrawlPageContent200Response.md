@@ -9,7 +9,13 @@ Name | Type
 `projectId` | number
 `runId` | number
 `found` | boolean
+`path` | string
+`urlHash` | string
 `format` | string
+`source` | string
+`hasRenderedHtml` | boolean
+`rawHtmlBytes` | number
+`renderedHtmlBytes` | number
 `compareRunId` | number
 `content` | string
 `diff` | object
@@ -25,7 +31,13 @@ const example = {
   "projectId": null,
   "runId": null,
   "found": null,
+  "path": null,
+  "urlHash": null,
   "format": null,
+  "source": null,
+  "hasRenderedHtml": null,
+  "rawHtmlBytes": null,
+  "renderedHtmlBytes": null,
   "compareRunId": null,
   "content": null,
   "diff": null,
