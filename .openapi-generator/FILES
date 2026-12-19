@@ -384,6 +384,7 @@ docs/ProjectDetails.md
 docs/ProjectDetailsAllOfAgentTraffic.md
 docs/ProjectDetailsAllOfAiTraffic.md
 docs/ProjectDetailsAllOfBingWebmaster.md
+docs/ProjectDetailsAllOfBingWebmasterSites.md
 docs/ProjectDetailsAllOfDataCoverage.md
 docs/ProjectDetailsAllOfPitchRun.md
 docs/ProjectDetailsAllOfSearchConsole.md
@@ -471,6 +472,10 @@ docs/SearchConsoleAiShare.md
 docs/SearchConsoleAiVisibilityGapsResponse.md
 docs/SearchConsoleAiVisibilityGapsResponseDataInner.md
 docs/SearchConsoleApi.md
+docs/SearchConsoleBingComparisonResponse.md
+docs/SearchConsoleBingComparisonResponseCounts.md
+docs/SearchConsoleBingComparisonResponseDataInner.md
+docs/SearchConsoleBingComparisonResponseLeads.md
 docs/SearchConsoleBrandSplitResponse.md
 docs/SearchConsoleBrandSplitResponseUnclassified.md
 docs/SearchConsoleCannibalizationResponse.md
@@ -1022,6 +1027,7 @@ src/models/ProjectDetails.ts
 src/models/ProjectDetailsAllOfAgentTraffic.ts
 src/models/ProjectDetailsAllOfAiTraffic.ts
 src/models/ProjectDetailsAllOfBingWebmaster.ts
+src/models/ProjectDetailsAllOfBingWebmasterSites.ts
 src/models/ProjectDetailsAllOfDataCoverage.ts
 src/models/ProjectDetailsAllOfPitchRun.ts
 src/models/ProjectDetailsAllOfSearchConsole.ts
@@ -1104,6 +1110,10 @@ src/models/SearchConsoleAiMetrics.ts
 src/models/SearchConsoleAiShare.ts
 src/models/SearchConsoleAiVisibilityGapsResponse.ts
 src/models/SearchConsoleAiVisibilityGapsResponseDataInner.ts
+src/models/SearchConsoleBingComparisonResponse.ts
+src/models/SearchConsoleBingComparisonResponseCounts.ts
+src/models/SearchConsoleBingComparisonResponseDataInner.ts
+src/models/SearchConsoleBingComparisonResponseLeads.ts
 src/models/SearchConsoleBrandSplitResponse.ts
 src/models/SearchConsoleBrandSplitResponseUnclassified.ts
 src/models/SearchConsoleCannibalizationResponse.ts

@@ -10,6 +10,7 @@ Name | Type
 `status` | string
 `site` | string
 `lastSyncedAt` | Date
+`sites` | [Array&lt;ProjectDetailsAllOfBingWebmasterSites&gt;](ProjectDetailsAllOfBingWebmasterSites.md)
 `connectUrl` | string
 
 ## Example
@@ -22,6 +23,7 @@ const example = {
   "status": null,
   "site": null,
   "lastSyncedAt": null,
+  "sites": null,
   "connectUrl": null,
 } satisfies ProjectDetailsAllOfBingWebmaster
 
