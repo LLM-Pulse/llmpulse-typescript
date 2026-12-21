@@ -169,7 +169,7 @@ example().catch(console.error);
 
 Match a store to a project
 
-Tells a store app whether the API key\&#39;s account can use it and which project the store belongs to: the live project whose domain equals the store domain, else one whose domain is a parent or a subdomain of it, else null. candidates lists every live project of the account so the app can offer a picker. Pitch projects are never matched or listed, since a store is a data connection a pitch project does not take. Takes no project_id. Not available to accounts with a white-label portal or an embed (ERR_INTEGRATION_UNAVAILABLE).
+Tells a store app whether the API key\&#39;s account can use it and which project the store belongs to: the live project whose domain equals the store domain, else one whose domain is a parent or a subdomain of it, else null. candidates lists every live project of the account so the app can offer a picker. Pitch projects are never matched or listed, since a store is a data connection a pitch project does not take. Takes no project_id. Requires a &#x60;read_write&#x60; scope API key (ERR_INSUFFICIENT_SCOPE on a read-only key). Not available to accounts with a white-label portal or an embed (ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 
@@ -233,7 +233,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Eligibility, the matching project and the candidates |  -  |
-| **403** | The account has a white-label portal or an embed, so store integrations are not available (ERR_INTEGRATION_UNAVAILABLE). Writes with a read-only key answer ERR_INSUFFICIENT_SCOPE, and a team member without the permission ERR_INSUFFICIENT_PERMISSION, with the same status |  -  |
+| **403** | An account with a white-label portal or an embed answers ERR_INTEGRATION_UNAVAILABLE, and a read-only API key answers ERR_INSUFFICIENT_SCOPE, with the same status |  -  |
 | **422** | Invalid parameters |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
