@@ -40,6 +40,13 @@ docs/AgentTrafficUrlBotCount.md
 docs/AgentTrafficUrlRow.md
 docs/AgentTrafficUrlsFacets.md
 docs/AgentTrafficUrlsResponse.md
+docs/AiModelCitationRates.md
+docs/AiModelCitationTotals.md
+docs/AiModelCitationTotalsAllOfDistribution.md
+docs/AiModelCitationsPerAnswerResponse.md
+docs/AiModelCitationsPerAnswerResponseByModelInner.md
+docs/AiModelCitationsPerAnswerResponseChartInner.md
+docs/AiModelCitationsPerAnswerResponseFilters.md
 docs/AiModelCitationsRow.md
 docs/AiModelDeclineCounts.md
 docs/AiModelDeclinedAnswersResponse.md
@@ -698,6 +705,13 @@ src/models/AgentTrafficUrlBotCount.ts
 src/models/AgentTrafficUrlRow.ts
 src/models/AgentTrafficUrlsFacets.ts
 src/models/AgentTrafficUrlsResponse.ts
+src/models/AiModelCitationRates.ts
+src/models/AiModelCitationTotals.ts
+src/models/AiModelCitationTotalsAllOfDistribution.ts
+src/models/AiModelCitationsPerAnswerResponse.ts
+src/models/AiModelCitationsPerAnswerResponseByModelInner.ts
+src/models/AiModelCitationsPerAnswerResponseChartInner.ts
+src/models/AiModelCitationsPerAnswerResponseFilters.ts
 src/models/AiModelCitationsRow.ts
 src/models/AiModelDeclineCounts.ts
 src/models/AiModelDeclinedAnswersResponse.ts
