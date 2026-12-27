@@ -20,10 +20,14 @@ Name | Type
 `outputLanguageCode` | string
 `wordCount` | number
 `resultData` | object
+`document` | [IntelligenceTaskDocument](IntelligenceTaskDocument.md)
 `errorMessage` | string
 `estimatedTime` | string
 `createdAt` | Date
 `processedAt` | Date
+`archivedAt` | Date
+`publishedUrl` | string
+`publishedOn` | Date
 `manuallyEditedAt` | Date
 `editedByUserId` | number
 `resultVersion` | string
@@ -51,10 +55,14 @@ const example = {
   "outputLanguageCode": null,
   "wordCount": null,
   "resultData": null,
+  "document": null,
   "errorMessage": null,
   "estimatedTime": null,
   "createdAt": null,
   "processedAt": null,
+  "archivedAt": null,
+  "publishedUrl": null,
+  "publishedOn": null,
   "manuallyEditedAt": null,
   "editedByUserId": null,
   "resultVersion": 1775642580,

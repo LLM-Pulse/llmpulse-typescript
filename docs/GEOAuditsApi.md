@@ -4,20 +4,100 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**checkUrlReadiness**](GEOAuditsApi.md#checkurlreadiness) | **POST** /agent_readiness/check_url | Check a URL for Agent Readiness |
 | [**compareGeoAuditRuns**](GEOAuditsApi.md#comparegeoauditruns) | **GET** /geo_audits/{id}/comparison | Compare two GEO audit runs |
 | [**createGeoAudits**](GEOAuditsApi.md#creategeoaudits) | **POST** /geo_audits | Create GEO audits |
 | [**deleteGeoAudit**](GEOAuditsApi.md#deletegeoaudit) | **DELETE** /geo_audits/{id} | Delete (archive) a GEO audit |
+| [**getAgentReadiness**](GEOAuditsApi.md#getagentreadiness) | **GET** /agent_readiness | Get Agent Readiness snapshot |
+| [**getAgentSimulation**](GEOAuditsApi.md#getagentsimulation) | **GET** /agent_simulations/{id} | Get an Agent Simulation run and trace |
 | [**getGeoAudit**](GEOAuditsApi.md#getgeoaudit) | **GET** /geo_audits/{id} | Get a GEO audit |
 | [**getGeoAuditRun**](GEOAuditsApi.md#getgeoauditrun) | **GET** /geo_audits/{geo_audit_id}/runs/{sequence} | Get a GEO audit run |
+| [**listAgentReadinessPages**](GEOAuditsApi.md#listagentreadinesspages) | **GET** /agent_readiness/pages | List Agent Readiness page checks |
+| [**listAgentSimulations**](GEOAuditsApi.md#listagentsimulations) | **GET** /agent_simulations | List Agent Simulation runs |
 | [**listGeoAlerts**](GEOAuditsApi.md#listgeoalerts) | **GET** /geo_alerts | List GEO audit alerts |
 | [**listGeoAuditFindings**](GEOAuditsApi.md#listgeoauditfindings) | **GET** /geo_audits/{geo_audit_id}/runs/{sequence}/findings | List the findings of a GEO audit run |
 | [**listGeoAuditIssues**](GEOAuditsApi.md#listgeoauditissues) | **GET** /geo_audits/{geo_audit_id}/issues | List the issues of a GEO audit |
 | [**listGeoAuditRuns**](GEOAuditsApi.md#listgeoauditruns) | **GET** /geo_audits/{geo_audit_id}/runs | List the runs of a GEO audit |
 | [**listGeoAudits**](GEOAuditsApi.md#listgeoaudits) | **GET** /geo_audits | List GEO audits |
+| [**runAgentReadiness**](GEOAuditsApi.md#runagentreadiness) | **POST** /agent_readiness/scan | Run Agent Readiness scan |
+| [**runAgentSimulation**](GEOAuditsApi.md#runagentsimulation) | **POST** /agent_simulations | Launch an Agent Simulation run |
 | [**runGeoAudit**](GEOAuditsApi.md#rungeoaudit) | **POST** /geo_audits/{geo_audit_id}/runs | Run a GEO audit now |
 | [**updateGeoAudit**](GEOAuditsApi.md#updategeoaudit) | **PATCH** /geo_audits/{id} | Update a GEO audit |
 | [**updateGeoAuditIssue**](GEOAuditsApi.md#updategeoauditissue) | **PATCH** /geo_audits/{geo_audit_id}/issues/{id} | Accept or reopen a GEO audit issue |
 
+
+
+## checkUrlReadiness
+
+> AgentReadinessCheckUrlResponse checkUrlReadiness(agentReadinessCheckUrlRequest)
+
+Check a URL for Agent Readiness
+
+Queues an ad-hoc Agent Readiness check for a single public HTTP or HTTPS URL in the project. Private, loopback and non-HTTP URLs are refused with 422 ERR_INVALID_PARAM. Requires a &#x60;read_write&#x60; scope API key.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  GEOAuditsApi,
+} from '@llmpulse/sdk';
+import type { CheckUrlReadinessRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new GEOAuditsApi(config);
+
+  const body = {
+    // AgentReadinessCheckUrlRequest
+    agentReadinessCheckUrlRequest: ...,
+  } satisfies CheckUrlReadinessRequest;
+
+  try {
+    const data = await api.checkUrlReadiness(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **agentReadinessCheckUrlRequest** | [AgentReadinessCheckUrlRequest](AgentReadinessCheckUrlRequest.md) |  | |
+
+### Return type
+
+[**AgentReadinessCheckUrlResponse**](AgentReadinessCheckUrlResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Queued URL readiness check |  -  |
+| **403** | API key lacks write permission |  -  |
+| **422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
 ## compareGeoAuditRuns
@@ -248,6 +328,164 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## getAgentReadiness
+
+> AgentReadinessResponse getAgentReadiness(projectId, includeChecks, level, status)
+
+Get Agent Readiness snapshot
+
+Returns the latest completed (or in-flight) Agent Readiness scan for a project, including its 5-level progressive readiness score, grade, blocking check IDs for the next level, level breakdown, and individual checks.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  GEOAuditsApi,
+} from '@llmpulse/sdk';
+import type { GetAgentReadinessRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new GEOAuditsApi(config);
+
+  const body = {
+    // number | Project ID
+    projectId: 56,
+    // boolean | Include the full checks array in the response (default true). (optional)
+    includeChecks: true,
+    // number | Filter checks to one readiness level (1 Reachable through 5 Transactable). (optional)
+    level: 56,
+    // 'pass' | 'warn' | 'fail' | 'info' | Filter checks by status. (optional)
+    status: status_example,
+  } satisfies GetAgentReadinessRequest;
+
+  try {
+    const data = await api.getAgentReadiness(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **projectId** | `number` | Project ID | [Defaults to `undefined`] |
+| **includeChecks** | `boolean` | Include the full checks array in the response (default true). | [Optional] [Defaults to `undefined`] |
+| **level** | `number` | Filter checks to one readiness level (1 Reachable through 5 Transactable). | [Optional] [Defaults to `undefined`] |
+| **status** | `pass`, `warn`, `fail`, `info` | Filter checks by status. | [Optional] [Defaults to `undefined`] [Enum: pass, warn, fail, info] |
+
+### Return type
+
+[**AgentReadinessResponse**](AgentReadinessResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Latest Agent Readiness snapshot |  -  |
+| **403** | Endpoint requires a higher plan tier |  -  |
+| **422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getAgentSimulation
+
+> AgentSimulationRunDetail getAgentSimulation(id, projectId)
+
+Get an Agent Simulation run and trace
+
+Returns a single Agent Simulation run and its ordered step-by-step trace. Requires Scale plan or above.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  GEOAuditsApi,
+} from '@llmpulse/sdk';
+import type { GetAgentSimulationRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new GEOAuditsApi(config);
+
+  const body = {
+    // string | Simulation run public ID.
+    id: id_example,
+    // number | Project ID
+    projectId: 56,
+  } satisfies GetAgentSimulationRequest;
+
+  try {
+    const data = await api.getAgentSimulation(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | Simulation run public ID. | [Defaults to `undefined`] |
+| **projectId** | `number` | Project ID | [Defaults to `undefined`] |
+
+### Return type
+
+[**AgentSimulationRunDetail**](AgentSimulationRunDetail.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Agent Simulation run detail with step trace |  -  |
+| **403** | Endpoint requires a higher plan tier |  -  |
+| **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## getGeoAudit
 
 > GeoAuditResponse getGeoAudit(projectId, id)
@@ -393,6 +631,185 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** | The run with its result |  -  |
 | **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listAgentReadinessPages
+
+> AgentReadinessPageCheckList listAgentReadinessPages(projectId, source, status, page, perPage, output)
+
+List Agent Readiness page checks
+
+Lists sampled and ad-hoc Agent Readiness page checks for a project, newest first. Supports flat and CSV output.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  GEOAuditsApi,
+} from '@llmpulse/sdk';
+import type { ListAgentReadinessPagesRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new GEOAuditsApi(config);
+
+  const body = {
+    // number | Project ID
+    projectId: 56,
+    // 'home' | 'cited' | 'crawler' | 'sitemap' | 'manual' | Filter by how the URL entered the check set. (optional)
+    source: source_example,
+    // 'queued' | 'running' | 'completed' | 'failed' | Filter by page check status. (optional)
+    status: status_example,
+    // number (optional)
+    page: 56,
+    // number (optional)
+    perPage: 56,
+    // 'flat' | 'csv' | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \'flat\' returns the same metadata plus \'columns\' and \'rows\'; \'csv\' returns those rows as text/csv. Errors are always returned as JSON. (optional)
+    output: output_example,
+  } satisfies ListAgentReadinessPagesRequest;
+
+  try {
+    const data = await api.listAgentReadinessPages(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **projectId** | `number` | Project ID | [Defaults to `undefined`] |
+| **source** | `home`, `cited`, `crawler`, `sitemap`, `manual` | Filter by how the URL entered the check set. | [Optional] [Defaults to `undefined`] [Enum: home, cited, crawler, sitemap, manual] |
+| **status** | `queued`, `running`, `completed`, `failed` | Filter by page check status. | [Optional] [Defaults to `undefined`] [Enum: queued, running, completed, failed] |
+| **page** | `number` |  | [Optional] [Defaults to `1`] |
+| **perPage** | `number` |  | [Optional] [Defaults to `20`] |
+| **output** | `flat`, `csv` | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \&#39;flat\&#39; returns the same metadata plus \&#39;columns\&#39; and \&#39;rows\&#39;; \&#39;csv\&#39; returns those rows as text/csv. Errors are always returned as JSON. | [Optional] [Defaults to `undefined`] [Enum: flat, csv] |
+
+### Return type
+
+[**AgentReadinessPageCheckList**](AgentReadinessPageCheckList.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Paginated Agent Readiness page checks |  -  |
+| **403** | Endpoint requires a higher plan tier |  -  |
+| **422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listAgentSimulations
+
+> AgentSimulationRunList listAgentSimulations(projectId, status, outcome, agentProfile, page, perPage, output)
+
+List Agent Simulation runs
+
+Lists synthetic Agent Simulation runs for a project, newest first. Requires Scale plan or above.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  GEOAuditsApi,
+} from '@llmpulse/sdk';
+import type { ListAgentSimulationsRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new GEOAuditsApi(config);
+
+  const body = {
+    // number | Project ID
+    projectId: 56,
+    // 'queued' | 'running' | 'completed' | 'failed' | 'canceled' | Filter by run status. (optional)
+    status: status_example,
+    // 'succeeded' | 'blocked' | 'failed' | 'timeout' | 'budget_exceeded' | 'canceled' | Filter by final simulation outcome. (optional)
+    outcome: outcome_example,
+    // 'fast' | 'standard' | 'frontier' | Filter by model tier (`fast`, `standard`, `frontier`). (optional)
+    agentProfile: agentProfile_example,
+    // number (optional)
+    page: 56,
+    // number (optional)
+    perPage: 56,
+    // 'flat' | 'csv' | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \'flat\' returns the same metadata plus \'columns\' and \'rows\'; \'csv\' returns those rows as text/csv. Errors are always returned as JSON. (optional)
+    output: output_example,
+  } satisfies ListAgentSimulationsRequest;
+
+  try {
+    const data = await api.listAgentSimulations(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **projectId** | `number` | Project ID | [Defaults to `undefined`] |
+| **status** | `queued`, `running`, `completed`, `failed`, `canceled` | Filter by run status. | [Optional] [Defaults to `undefined`] [Enum: queued, running, completed, failed, canceled] |
+| **outcome** | `succeeded`, `blocked`, `failed`, `timeout`, `budget_exceeded`, `canceled` | Filter by final simulation outcome. | [Optional] [Defaults to `undefined`] [Enum: succeeded, blocked, failed, timeout, budget_exceeded, canceled] |
+| **agentProfile** | `fast`, `standard`, `frontier` | Filter by model tier (&#x60;fast&#x60;, &#x60;standard&#x60;, &#x60;frontier&#x60;). | [Optional] [Defaults to `undefined`] [Enum: fast, standard, frontier] |
+| **page** | `number` |  | [Optional] [Defaults to `1`] |
+| **perPage** | `number` |  | [Optional] [Defaults to `20`] |
+| **output** | `flat`, `csv` | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \&#39;flat\&#39; returns the same metadata plus \&#39;columns\&#39; and \&#39;rows\&#39;; \&#39;csv\&#39; returns those rows as text/csv. Errors are always returned as JSON. | [Optional] [Defaults to `undefined`] [Enum: flat, csv] |
+
+### Return type
+
+[**AgentSimulationRunList**](AgentSimulationRunList.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Paginated Agent Simulation runs |  -  |
+| **403** | Endpoint requires a higher plan tier |  -  |
+| **422** | Invalid parameters |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -806,6 +1223,154 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Paginated audits |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## runAgentReadiness
+
+> AgentReadinessScanLaunchResponse runAgentReadiness(agentReadinessScanLaunchRequest)
+
+Run Agent Readiness scan
+
+Queues a new Agent Readiness scan for the project domain, returning the queued scan immediately (or the existing in-flight scan when one is already running). Subject to a 15-minute cooldown and 6 manual scans per hour per project. Requires a &#x60;read_write&#x60; scope API key.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  GEOAuditsApi,
+} from '@llmpulse/sdk';
+import type { RunAgentReadinessRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new GEOAuditsApi(config);
+
+  const body = {
+    // AgentReadinessScanLaunchRequest
+    agentReadinessScanLaunchRequest: ...,
+  } satisfies RunAgentReadinessRequest;
+
+  try {
+    const data = await api.runAgentReadiness(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **agentReadinessScanLaunchRequest** | [AgentReadinessScanLaunchRequest](AgentReadinessScanLaunchRequest.md) |  | |
+
+### Return type
+
+[**AgentReadinessScanLaunchResponse**](AgentReadinessScanLaunchResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Queued Agent Readiness scan |  -  |
+| **403** | API key lacks write permission |  -  |
+| **422** | Invalid parameters |  -  |
+| **429** | Too many requests for this user or project; retry later |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## runAgentSimulation
+
+> AgentSimulationRunCreated runAgentSimulation(agentSimulationCreateRequest)
+
+Launch an Agent Simulation run
+
+Queues a synthetic Agent Simulation run against a public HTTP or HTTPS URL. Spends monthly simulation credits (&#x60;fast&#x60;: 1, &#x60;standard&#x60;: 5, &#x60;frontier&#x60;: 20; credits expire monthly with no rollover). Requires Scale plan or above and a &#x60;read_write&#x60; scope API key.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  GEOAuditsApi,
+} from '@llmpulse/sdk';
+import type { RunAgentSimulationRequest } from '@llmpulse/sdk';
+
+async function example() {
+  console.log("🚀 Testing @llmpulse/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new GEOAuditsApi(config);
+
+  const body = {
+    // AgentSimulationCreateRequest
+    agentSimulationCreateRequest: ...,
+  } satisfies RunAgentSimulationRequest;
+
+  try {
+    const data = await api.runAgentSimulation(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **agentSimulationCreateRequest** | [AgentSimulationCreateRequest](AgentSimulationCreateRequest.md) |  | |
+
+### Return type
+
+[**AgentSimulationRunCreated**](AgentSimulationRunCreated.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Queued Agent Simulation run |  -  |
+| **403** | Endpoint requires a higher plan tier |  -  |
+| **422** | Invalid parameters |  -  |
+| **429** | Too many requests for this user or project; retry later |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

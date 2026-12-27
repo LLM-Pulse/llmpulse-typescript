@@ -17,6 +17,9 @@ Name | Type
 `manuallyEditedAt` | Date
 `createdAt` | Date
 `processedAt` | Date
+`archivedAt` | Date
+`publishedUrl` | string
+`publishedOn` | Date
 `resultVersion` | string
 
 ## Example
@@ -37,6 +40,9 @@ const example = {
   "manuallyEditedAt": null,
   "createdAt": null,
   "processedAt": null,
+  "archivedAt": null,
+  "publishedUrl": null,
+  "publishedOn": null,
   "resultVersion": 1775642580,
 } satisfies IntelligenceTaskSummary
 

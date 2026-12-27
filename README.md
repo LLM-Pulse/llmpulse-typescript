@@ -1,4 +1,4 @@
-# @llmpulse/sdk@1.131.0
+# @llmpulse/sdk@1.133.0
 
 A TypeScript SDK client for the api.llmpulse.ai API.
 
@@ -113,27 +113,38 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 *FactCheckApi* | [**listFactCheckFindings**](docs/FactCheckApi.md#listfactcheckfindings) | **GET** /fact_check/findings | List Fact Check findings (Scale plan or above)
 *FactCheckApi* | [**listFactCheckRuns**](docs/FactCheckApi.md#listfactcheckruns) | **GET** /fact_check/runs | List Fact Check runs (Scale plan or above)
 *FactCheckApi* | [**listFactCheckSheets**](docs/FactCheckApi.md#listfactchecksheets) | **GET** /fact_check/sheets | List Fact Check fact sheets (Scale plan or above)
+*GEOAuditsApi* | [**checkUrlReadiness**](docs/GEOAuditsApi.md#checkurlreadiness) | **POST** /agent_readiness/check_url | Check a URL for Agent Readiness
 *GEOAuditsApi* | [**compareGeoAuditRuns**](docs/GEOAuditsApi.md#comparegeoauditruns) | **GET** /geo_audits/{id}/comparison | Compare two GEO audit runs
 *GEOAuditsApi* | [**createGeoAudits**](docs/GEOAuditsApi.md#creategeoaudits) | **POST** /geo_audits | Create GEO audits
 *GEOAuditsApi* | [**deleteGeoAudit**](docs/GEOAuditsApi.md#deletegeoaudit) | **DELETE** /geo_audits/{id} | Delete (archive) a GEO audit
+*GEOAuditsApi* | [**getAgentReadiness**](docs/GEOAuditsApi.md#getagentreadiness) | **GET** /agent_readiness | Get Agent Readiness snapshot
+*GEOAuditsApi* | [**getAgentSimulation**](docs/GEOAuditsApi.md#getagentsimulation) | **GET** /agent_simulations/{id} | Get an Agent Simulation run and trace
 *GEOAuditsApi* | [**getGeoAudit**](docs/GEOAuditsApi.md#getgeoaudit) | **GET** /geo_audits/{id} | Get a GEO audit
 *GEOAuditsApi* | [**getGeoAuditRun**](docs/GEOAuditsApi.md#getgeoauditrun) | **GET** /geo_audits/{geo_audit_id}/runs/{sequence} | Get a GEO audit run
+*GEOAuditsApi* | [**listAgentReadinessPages**](docs/GEOAuditsApi.md#listagentreadinesspages) | **GET** /agent_readiness/pages | List Agent Readiness page checks
+*GEOAuditsApi* | [**listAgentSimulations**](docs/GEOAuditsApi.md#listagentsimulations) | **GET** /agent_simulations | List Agent Simulation runs
 *GEOAuditsApi* | [**listGeoAlerts**](docs/GEOAuditsApi.md#listgeoalerts) | **GET** /geo_alerts | List GEO audit alerts
 *GEOAuditsApi* | [**listGeoAuditFindings**](docs/GEOAuditsApi.md#listgeoauditfindings) | **GET** /geo_audits/{geo_audit_id}/runs/{sequence}/findings | List the findings of a GEO audit run
 *GEOAuditsApi* | [**listGeoAuditIssues**](docs/GEOAuditsApi.md#listgeoauditissues) | **GET** /geo_audits/{geo_audit_id}/issues | List the issues of a GEO audit
 *GEOAuditsApi* | [**listGeoAuditRuns**](docs/GEOAuditsApi.md#listgeoauditruns) | **GET** /geo_audits/{geo_audit_id}/runs | List the runs of a GEO audit
 *GEOAuditsApi* | [**listGeoAudits**](docs/GEOAuditsApi.md#listgeoaudits) | **GET** /geo_audits | List GEO audits
+*GEOAuditsApi* | [**runAgentReadiness**](docs/GEOAuditsApi.md#runagentreadiness) | **POST** /agent_readiness/scan | Run Agent Readiness scan
+*GEOAuditsApi* | [**runAgentSimulation**](docs/GEOAuditsApi.md#runagentsimulation) | **POST** /agent_simulations | Launch an Agent Simulation run
 *GEOAuditsApi* | [**runGeoAudit**](docs/GEOAuditsApi.md#rungeoaudit) | **POST** /geo_audits/{geo_audit_id}/runs | Run a GEO audit now
 *GEOAuditsApi* | [**updateGeoAudit**](docs/GEOAuditsApi.md#updategeoaudit) | **PATCH** /geo_audits/{id} | Update a GEO audit
 *GEOAuditsApi* | [**updateGeoAuditIssue**](docs/GEOAuditsApi.md#updategeoauditissue) | **PATCH** /geo_audits/{geo_audit_id}/issues/{id} | Accept or reopen a GEO audit issue
 *GEOWriterApi* | [**createIntelligenceTask**](docs/GEOWriterApi.md#createintelligencetask) | **POST** /intelligence_tasks | Create a GEO Writer task
+*GEOWriterApi* | [**deleteIntelligenceTask**](docs/GEOWriterApi.md#deleteintelligencetask) | **DELETE** /intelligence_tasks/{id} | Delete a GEO Writer task
 *GEOWriterApi* | [**getCmsContent**](docs/GEOWriterApi.md#getcmscontent) | **GET** /cms/content/{id} | Get one post or page of the connected WordPress site
 *GEOWriterApi* | [**getIntelligenceTask**](docs/GEOWriterApi.md#getintelligencetask) | **GET** /intelligence_tasks/{id} | Get a GEO Writer task
+*GEOWriterApi* | [**getIntelligenceTaskDocument**](docs/GEOWriterApi.md#getintelligencetaskdocument) | **GET** /intelligence_tasks/{id}/document | Get the document of a GEO Writer task to edit it
 *GEOWriterApi* | [**listCmsContent**](docs/GEOWriterApi.md#listcmscontent) | **GET** /cms/content | List the posts or pages of the connected WordPress site
 *GEOWriterApi* | [**listIntelligenceTasks**](docs/GEOWriterApi.md#listintelligencetasks) | **GET** /intelligence_tasks | List GEO Writer tasks
+*GEOWriterApi* | [**regenerateIntelligenceTask**](docs/GEOWriterApi.md#regenerateintelligencetask) | **POST** /intelligence_tasks/{id}/regenerate | Regenerate a GEO Writer task
 *GEOWriterApi* | [**revertIntelligenceTaskContent**](docs/GEOWriterApi.md#revertintelligencetaskcontent) | **POST** /intelligence_tasks/{id}/revert | Revert GEO Writer task content
 *GEOWriterApi* | [**sendIntelligenceTaskToCms**](docs/GEOWriterApi.md#sendintelligencetasktocms) | **POST** /intelligence_tasks/{id}/send_to_cms | Send a GEO Writer task to WordPress as a draft
-*GEOWriterApi* | [**updateIntelligenceTaskContent**](docs/GEOWriterApi.md#updateintelligencetaskcontent) | **PATCH** /intelligence_tasks/{id} | Edit GEO Writer task content
+*GEOWriterApi* | [**updateIntelligenceTaskContent**](docs/GEOWriterApi.md#updateintelligencetaskcontent) | **PATCH** /intelligence_tasks/{id} | Edit, rename, publish or archive a GEO Writer task
+*GEOWriterApi* | [**updateIntelligenceTaskDocument**](docs/GEOWriterApi.md#updateintelligencetaskdocument) | **PATCH** /intelligence_tasks/{id}/document | Edit the document of a GEO Writer task
 *HealthApi* | [**ping**](docs/HealthApi.md#ping) | **GET** /ping | Health check
 *LocationsApi* | [**createLocation**](docs/LocationsApi.md#createlocation) | **POST** /locations | Create a location
 *LocationsApi* | [**deleteLocation**](docs/LocationsApi.md#deletelocation) | **DELETE** /locations/{id} | Delete a location
@@ -287,6 +298,22 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [AdsTotals](docs/AdsTotals.md)
 - [AgentBot](docs/AgentBot.md)
 - [AgentBotsResponse](docs/AgentBotsResponse.md)
+- [AgentReadinessCheck](docs/AgentReadinessCheck.md)
+- [AgentReadinessCheckUrlRequest](docs/AgentReadinessCheckUrlRequest.md)
+- [AgentReadinessCheckUrlResponse](docs/AgentReadinessCheckUrlResponse.md)
+- [AgentReadinessLevelSummary](docs/AgentReadinessLevelSummary.md)
+- [AgentReadinessPageCheck](docs/AgentReadinessPageCheck.md)
+- [AgentReadinessPageCheckList](docs/AgentReadinessPageCheckList.md)
+- [AgentReadinessResponse](docs/AgentReadinessResponse.md)
+- [AgentReadinessResponseSummary](docs/AgentReadinessResponseSummary.md)
+- [AgentReadinessScanLaunchRequest](docs/AgentReadinessScanLaunchRequest.md)
+- [AgentReadinessScanLaunchResponse](docs/AgentReadinessScanLaunchResponse.md)
+- [AgentSimulationCreateRequest](docs/AgentSimulationCreateRequest.md)
+- [AgentSimulationRun](docs/AgentSimulationRun.md)
+- [AgentSimulationRunCreated](docs/AgentSimulationRunCreated.md)
+- [AgentSimulationRunDetail](docs/AgentSimulationRunDetail.md)
+- [AgentSimulationRunList](docs/AgentSimulationRunList.md)
+- [AgentSimulationStep](docs/AgentSimulationStep.md)
 - [AgentTrafficDiagnosticsResponse](docs/AgentTrafficDiagnosticsResponse.md)
 - [AgentTrafficDiagnosticsResponseCacheStatusesInner](docs/AgentTrafficDiagnosticsResponseCacheStatusesInner.md)
 - [AgentTrafficDiagnosticsResponseContentTypesInner](docs/AgentTrafficDiagnosticsResponseContentTypesInner.md)
@@ -557,10 +584,25 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 - [GetSiteCrawlSegments200Response](docs/GetSiteCrawlSegments200Response.md)
 - [GetSiteCrawlStructure200Response](docs/GetSiteCrawlStructure200Response.md)
 - [InspectSiteCrawlUrl200Response](docs/InspectSiteCrawlUrl200Response.md)
+- [IntelligenceDocumentBlock](docs/IntelligenceDocumentBlock.md)
+- [IntelligenceDocumentResponse](docs/IntelligenceDocumentResponse.md)
+- [IntelligenceDocumentSource](docs/IntelligenceDocumentSource.md)
+- [IntelligenceDocumentUpdateRequest](docs/IntelligenceDocumentUpdateRequest.md)
+- [IntelligenceDocumentUpdateRequestChangesInner](docs/IntelligenceDocumentUpdateRequestChangesInner.md)
+- [IntelligenceDocumentUpdateResponse](docs/IntelligenceDocumentUpdateResponse.md)
+- [IntelligenceDocumentVersion](docs/IntelligenceDocumentVersion.md)
+- [IntelligencePageCitations](docs/IntelligencePageCitations.md)
+- [IntelligencePageCitationsBefore](docs/IntelligencePageCitationsBefore.md)
+- [IntelligencePageCitationsByModelInner](docs/IntelligencePageCitationsByModelInner.md)
+- [IntelligencePageCitationsOverTimeInner](docs/IntelligencePageCitationsOverTimeInner.md)
 - [IntelligenceTask](docs/IntelligenceTask.md)
 - [IntelligenceTaskCreateRequest](docs/IntelligenceTaskCreateRequest.md)
+- [IntelligenceTaskDeleteResponse](docs/IntelligenceTaskDeleteResponse.md)
+- [IntelligenceTaskDocument](docs/IntelligenceTaskDocument.md)
 - [IntelligenceTaskProduct](docs/IntelligenceTaskProduct.md)
 - [IntelligenceTaskProductImagesInner](docs/IntelligenceTaskProductImagesInner.md)
+- [IntelligenceTaskReadResponse](docs/IntelligenceTaskReadResponse.md)
+- [IntelligenceTaskRegenerateRequest](docs/IntelligenceTaskRegenerateRequest.md)
 - [IntelligenceTaskSummary](docs/IntelligenceTaskSummary.md)
 - [IntelligenceTaskUpdateRequest](docs/IntelligenceTaskUpdateRequest.md)
 - [IntelligenceTaskUpdateResponse](docs/IntelligenceTaskUpdateResponse.md)
@@ -895,8 +937,8 @@ This TypeScript SDK client supports the [Fetch API](https://fetch.spec.whatwg.or
 and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.131.0`
-- Package version: `1.131.0`
+- API version: `1.133.0`
+- Package version: `1.133.0`
 - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

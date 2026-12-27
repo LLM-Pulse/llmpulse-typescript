@@ -16,6 +16,11 @@ Name | Type
 `existingContentUrl` | string
 `product` | [IntelligenceTaskProduct](IntelligenceTaskProduct.md)
 `promptIds` | Array&lt;number&gt;
+`markdown` | string
+`title` | string
+`seoTitle` | string
+`seoDescription` | string
+`duplicateOf` | string
 
 ## Example
 
@@ -34,6 +39,11 @@ const example = {
   "existingContentUrl": null,
   "product": null,
   "promptIds": null,
+  "markdown": null,
+  "title": null,
+  "seoTitle": null,
+  "seoDescription": null,
+  "duplicateOf": null,
 } satisfies IntelligenceTaskCreateRequest
 
 console.log(example)
