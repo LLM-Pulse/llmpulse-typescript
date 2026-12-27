@@ -185,7 +185,7 @@ example().catch(console.error);
 
 Create GEO audits
 
-Creates one audit per entry of audit_types and starts the first run of each (it counts against the manual run limits: 6 per audit per hour, 200 per account per day). cadence weekly or monthly is accepted only for types whose checks are tracked run to run, and counts against the plan limit of active recurring audits (ERR_LIMIT_REACHED). Creating an audit that was archived restores it with its history. Requires a &#x60;read_write&#x60; scope API key.
+Creates one audit per entry of audit_types (content_readiness or discoverability) and starts the first run of each (counts against the manual run limits: 6 per audit per hour, 200 per account per day). Retired types (agent_readiness, robots_txt, crawlability, schema, site_structure) are rejected with 422 ERR_INVALID_PARAM; use /agent_readiness endpoints instead. Creating an audit that was archived restores it with its history. Requires a &#x60;read_write&#x60; scope API key.
 
 ### Example
 
@@ -1147,7 +1147,7 @@ example().catch(console.error);
 
 List GEO audits
 
-Lists the project\&#39;s audits, most recently updated first. Archived audits are left out unless status&#x3D;archived.
+Lists the project\&#39;s audits, most recently updated first, including historical audits of retired types (agent_readiness, robots_txt, crawlability, schema, site_structure). Archived audits are left out unless status&#x3D;archived.
 
 ### Example
 
@@ -1381,7 +1381,7 @@ example().catch(console.error);
 
 Run a GEO audit now
 
-Starts a run and returns it with status queued; poll GET /geo_audits/{geo_audit_id}/runs/{sequence} until status is completed, failed or unreachable. Limited to 6 manual runs per audit per rolling hour and 200 per account per day (ERR_LIMIT_REACHED); scheduled runs do not count. Requires a &#x60;read_write&#x60; scope API key.
+Starts a run of an active audit (content_readiness or discoverability) and returns it with status queued; poll GET /geo_audits/{geo_audit_id}/runs/{sequence} until status is completed, failed or unreachable. Retired audit types (agent_readiness, robots_txt, crawlability, schema, site_structure) return 422 ERR_INVALID_PARAM; use POST /agent_readiness/scan or POST /agent_readiness/check_url instead. Limited to 6 manual runs per audit per rolling hour and 200 per account per day (ERR_LIMIT_REACHED). Requires a &#x60;read_write&#x60; scope API key.
 
 ### Example
 
@@ -1458,7 +1458,7 @@ example().catch(console.error);
 
 Update a GEO audit
 
-Updates the schedule, the email alerts or the status. Making an audit recurring or resuming it counts against the plan limit of active recurring audits (ERR_LIMIT_REACHED). Requires a &#x60;read_write&#x60; scope API key and, for team members, update permission on GEO Audits.
+Updates email alerts, status, or schedule on an audit. Retired audit types can only be paused, archived, or have email alerts toggled (rescheduling or resuming returns &#x60;422 ERR_INVALID_PARAM&#x60;). Current creatable audit types are one-off. Requires a &#x60;read_write&#x60; scope API key and, for team members, update permission on GEO Audits (archiving also requires delete permission).
 
 ### Example
 
