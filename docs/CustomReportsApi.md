@@ -16,7 +16,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 Get a custom report with its widget data
 
-The configuration of one custom report (date range, filters, schedule, layout) and the data of every widget computed for today, the same numbers the report page, its shared link and its PDF show. Each widget carries its &#x60;kind&#x60; and a &#x60;data&#x60; object shaped by it: &#x60;series&#x60; for &#x60;timeseries&#x60;, &#x60;slices&#x60; for &#x60;donut&#x60;, &#x60;bars&#x60; for &#x60;bar&#x60;, &#x60;values&#x60; and &#x60;changes&#x60; for &#x60;kpi_grid&#x60;, &#x60;rows&#x60; for &#x60;table&#x60;. A widget whose data source is not connected has &#x60;available: false&#x60; and &#x60;data: null&#x60;. Nothing is saved or sent. Requires the Scale plan or above.
+The configuration of one custom report (date range, filters, schedule, layout) and the data of every widget computed for today, the same numbers the report page, its shared link and its PDF show. Each widget carries its &#x60;kind&#x60; and a &#x60;data&#x60; object shaped by it: &#x60;series&#x60; for &#x60;timeseries&#x60;, &#x60;slices&#x60; for &#x60;donut&#x60;, &#x60;bars&#x60; for &#x60;bar&#x60;, &#x60;values&#x60; and &#x60;changes&#x60; for &#x60;kpi_grid&#x60;, &#x60;rows&#x60; for &#x60;table&#x60;. A widget whose data source is not connected has &#x60;available: false&#x60; and &#x60;data: null&#x60;. Nothing is saved or sent. Requires the Scale plan or above and, for team members, read access to every section of the report.
 
 ### Example
 
@@ -173,7 +173,7 @@ example().catch(console.error);
 
 Send a custom report now
 
-Queues the report\&#39;s PDF for its recipients, like the Send now button on the report page: the report must be published and have at least one recipient (ERR_INVALID_PARAM otherwise), and each report can be sent once every 10 minutes (429 ERR_RATE_LIMITED with Retry-After). Not available from a white-label portal or for a report made inside one (ERR_INTEGRATION_UNAVAILABLE). Requires the Scale plan or above, a &#x60;read_write&#x60; scope API key and, for team members, update permission on Custom Reports.
+Queues the report\&#39;s PDF for its recipients, like the Send now button on the report page: the report must be published and have at least one recipient (ERR_INVALID_PARAM otherwise), and each report can be sent once every 10 minutes (429 ERR_RATE_LIMITED with Retry-After). Not available from a white-label portal or for a report made inside one (ERR_INTEGRATION_UNAVAILABLE). Requires the Scale plan or above, a &#x60;read_write&#x60; scope API key and, for team members, update permission on Custom Reports, create permission on Exports and read access to every section of the report.
 
 ### Example
 

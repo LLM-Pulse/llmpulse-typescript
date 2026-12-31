@@ -1,7 +1,7 @@
 
 # CreateOnDemandBatchRequestLocation
 
-Optional inline geographic location (city, district, region, country_code, latitude, longitude, radius_m, kind, timezone, label). Only models that answer from a location accept one (ChatGPT, Google AI Mode, Google AI Overviews, Gemini, Grok and Claude); any other model in the batch is refused with `ERR_INVALID_PARAM` (reason `location_unsupported_model`).
+Optional inline geographic location (city, district, region, country_code, latitude, longitude, radius_m, kind, timezone, label). `latitude` and `longitude` are required when the batch includes ChatGPT, Google AI Mode, Google AI Overviews or Gemini; for Grok and Claude a `city` is enough. It does not set the country of the batch, so send the top-level `country_code` too. Only models that answer from a location accept one (ChatGPT, Google AI Mode, Google AI Overviews, Gemini, Grok and Claude); any other model in the batch is refused with `ERR_INVALID_PARAM` (reason `location_unsupported_model`).
 
 ## Properties
 

@@ -241,7 +241,7 @@ example().catch(console.error);
 
 List newly published competitor pages
 
-Lists newly published pages detected on tracked competitor domains, newest first, along with whether this project\&#39;s AI answers already cite each page (&#x60;cited&#x60;, &#x60;citations_count&#x60;), summary KPIs, and monitoring status per competitor. History is retained for 90 days. Available on all plans (MCP via OAuth works on every plan; REST API keys require Scale or above, or a grant), on white-label portals, and requires GEO Audits read permission for team members. When two tracked competitors share the same canonical site, unfiltered pages attribute to the first competitor alphabetically (pass &#x60;competitor_id&#x60; to filter to a specific competitor).
+Lists newly published pages detected on tracked competitor domains, newest first, along with whether this project\&#39;s AI answers already cite each page (&#x60;cited&#x60;, &#x60;citations_count&#x60;), summary KPIs, and monitoring status per competitor. History is retained for 90 days. Available on all plans (MCP via OAuth works on every plan; REST API keys require Scale or above, or a grant), on white-label portals, and requires Agent Readiness read permission for team members. When two tracked competitors share the same canonical site, unfiltered pages attribute to the first competitor alphabetically (pass &#x60;competitor_id&#x60; to filter to a specific competitor).
 
 ### Example
 

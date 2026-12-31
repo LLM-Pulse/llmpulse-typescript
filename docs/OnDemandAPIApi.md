@@ -18,7 +18,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 Create an On-Demand batch
 
-Submits a batch of 1 to 1,000 prompt executions (&#x60;prompts × models × runs&#x60;) across any supported AI models without creating tracked project prompts. Atomically reserves monthly On-Demand credits, dispatches items asynchronously, refunds failed or unanswered items automatically, and notifies an optional &#x60;webhook_url&#x60; and any project &#x60;on_demand_batch.completed&#x60; webhook subscriptions upon completion. The &#x60;webhook_url&#x60; callback is a POST with the &#x60;{event, occurred_at, project_id, batch_id, data}&#x60; body and the &#x60;X-LLMPulse-Event&#x60;, &#x60;X-LLMPulse-Delivery&#x60; and &#x60;X-LLMPulse-Signature&#x60; headers; verify the signature with the &#x60;webhook_secret&#x60; returned by this call. A callback that does not answer 2xx is retried up to 5 times. Supply an &#x60;Idempotency-Key&#x60; header (or &#x60;idempotency_key&#x60; body field) to safely deduplicate retries; a replay returns &#x60;200 OK&#x60; with &#x60;replayed&#x3D;true&#x60;. Requires a &#x60;read_write&#x60; account-wide API key, Scale plan or above, and an active On-Demand credit allowance.
+Submits a batch of 1 to 1,000 prompt executions (&#x60;prompts × models × runs&#x60;) across any supported AI models without creating tracked project prompts. Atomically reserves monthly On-Demand credits, dispatches items asynchronously, refunds failed or unanswered items automatically, and notifies an optional &#x60;webhook_url&#x60; and any project &#x60;on_demand_batch.completed&#x60; webhook subscriptions upon completion. The &#x60;webhook_url&#x60; callback is a POST with the &#x60;{event, occurred_at, project_id, batch_id, data}&#x60; body and the &#x60;X-LLMPulse-Event&#x60;, &#x60;X-LLMPulse-Delivery&#x60; and &#x60;X-LLMPulse-Signature&#x60; headers; verify the signature with the &#x60;webhook_secret&#x60; returned by this call. A callback that does not answer 2xx is tried again, up to 5 attempts in total over about 7 minutes. Supply an &#x60;Idempotency-Key&#x60; header (or &#x60;idempotency_key&#x60; body field) to safely deduplicate retries; a replay returns &#x60;200 OK&#x60; with &#x60;replayed&#x3D;true&#x60;. Requires a &#x60;read_write&#x60; account-wide API key, the Scale plan or above with the On-Demand API switched on for the account by our team, and On-Demand credits. Besides a read-only key, a 403 answers an account without the On-Demand API (&#x60;ERR_PLAN_REQUIRED&#x60;), a project-scoped key (&#x60;ERR_KEY_PROJECT_SCOPED&#x60;), a team member without the On-Demand API permission (&#x60;ERR_INSUFFICIENT_PERMISSION&#x60;) and a white-label portal host (&#x60;ERR_INTEGRATION_UNAVAILABLE&#x60;). Past 60 write requests a minute per key, the call answers 429 (&#x60;ERR_RATE_LIMITED&#x60;) with &#x60;Retry-After&#x60;.
 
 ### Example
 
@@ -97,7 +97,7 @@ example().catch(console.error);
 
 Get an On-Demand batch
 
-Returns the current status, item progress counts, credit accounting (reserved, charged, refunded), metadata, and timestamps of one On-Demand batch. Requires the Scale plan or above and an account-wide API key; not available on white-label portals.
+Returns the current status, item progress counts, credit accounting (reserved, charged, refunded), metadata, and timestamps of one On-Demand batch. Requires the Scale plan or above with the On-Demand API switched on for the account by our team, and an account-wide API key; an account with past batches keeps read access. Not available on white-label portals.
 
 ### Example
 
@@ -171,7 +171,7 @@ example().catch(console.error);
 
 Get On-Demand batch results
 
-Returns paginated item-level results for one On-Demand batch, including raw AI answers, cited URLs, query fan-outs, shopping products, local businesses, ads, optional brand/competitor mention analysis, and per-item credit settlement state. Supports &#x60;output&#x3D;flat&#x60; and &#x60;output&#x3D;csv&#x60;. Requires the Scale plan or above and an account-wide API key; not available on white-label portals.
+Returns paginated item-level results for one On-Demand batch, including raw AI answers, cited URLs, query fan-outs, shopping products, local businesses, ads, optional brand/competitor mention analysis, and per-item credit settlement state. Supports &#x60;output&#x3D;flat&#x60; and &#x60;output&#x3D;csv&#x60;. Requires the Scale plan or above with the On-Demand API switched on for the account by our team, and an account-wide API key; an account with past batches keeps read access. Not available on white-label portals.
 
 ### Example
 
@@ -261,7 +261,7 @@ example().catch(console.error);
 
 Get On-Demand credit balance and model catalog
 
-Returns the account\&#39;s On-Demand API credit balance (enabled status, allowance, used, reserved, remaining, overage and soft-cap flag) together with the full catalog of supported AI models and their credit multipliers (1x core, 2x commerce, 4x premium). Credits come from two sources, and the totals add both. Credit-pack credits belong to the current billing period of the pack subscription (&#x60;pack_period_start&#x60; to &#x60;pack_period_end&#x60;, one month at a time for a yearly pack). A pack bought partway through a period gets the share of the period left. Credits agreed with sales (&#x60;monthly_allowance&#x60;) renew every calendar month (&#x60;month&#x60;, &#x60;resets_at&#x60;). New batches use pack credits first. Requires the Scale plan or above and an account-wide API key; not available on white-label portals.
+Returns the account\&#39;s On-Demand API credit balance (enabled status, allowance, used, reserved, remaining, overage and soft-cap flag) together with the full catalog of supported AI models and their credit multipliers (1x core, 2x commerce, 4x premium). Credits come from two sources, and the totals add both. Credit-pack credits belong to the current billing period of the pack subscription (&#x60;pack_period_start&#x60; to &#x60;pack_period_end&#x60;, one month at a time for a yearly pack). A pack bought partway through a period gets the share of the period left. Credits agreed with sales (&#x60;monthly_allowance&#x60;) renew every calendar month (&#x60;month&#x60;, &#x60;resets_at&#x60;). New batches use pack credits first. Requires the Scale plan or above with the On-Demand API switched on for the account by our team, and an account-wide API key; an account with past batches keeps read access. Not available on white-label portals.
 
 ### Example
 
@@ -326,7 +326,7 @@ This endpoint does not need any parameter.
 
 List On-Demand batches
 
-Lists the account\&#39;s On-Demand API batches newest first, with status, progress counts, reserved/charged/refunded credits, and timestamps. Supports &#x60;output&#x3D;flat&#x60; and &#x60;output&#x3D;csv&#x60;. Requires the Scale plan or above and an account-wide API key; not available on white-label portals.
+Lists the account\&#39;s On-Demand API batches newest first, with status, progress counts, reserved/charged/refunded credits, and timestamps. Supports &#x60;output&#x3D;flat&#x60; and &#x60;output&#x3D;csv&#x60;. Requires the Scale plan or above with the On-Demand API switched on for the account by our team, and an account-wide API key; an account with past batches keeps read access. Not available on white-label portals.
 
 ### Example
 
