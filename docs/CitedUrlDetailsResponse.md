@@ -12,6 +12,10 @@ Name | Type
 `normalizedUrl` | string
 `domain` | string
 `host` | string
+`pageKind` | string
+`authorship` | string
+`siteKind` | string
+`ownerType` | string
 `stats` | [CitedUrlDetailsResponseStats](CitedUrlDetailsResponseStats.md)
 `urls` | Array&lt;string | null&gt;
 `pageDetails` | [CitationPageDetails](CitationPageDetails.md)
@@ -31,6 +35,10 @@ const example = {
   "normalizedUrl": null,
   "domain": null,
   "host": null,
+  "pageKind": null,
+  "authorship": null,
+  "siteKind": null,
+  "ownerType": null,
   "stats": null,
   "urls": null,
   "pageDetails": null,

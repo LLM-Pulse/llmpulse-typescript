@@ -1,7 +1,7 @@
 
 # AiOverviewResultsResponseByPrompt
 
-One row per prompt with an AI Overview run in the window, highest result rate first, then more runs and the prompt id
+One row per prompt with a completed AI Overview run in the window, highest result rate first, then more runs and the prompt id
 
 ## Properties
 

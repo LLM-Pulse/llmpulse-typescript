@@ -610,7 +610,7 @@ example().catch(console.error);
 
 ## getTopSources
 
-> TopSourcesResponse getTopSources(projectId, range, from, to, model, collectionId, countryCode, locationId, languageCode, prompt, promptType, brandKind, sort, query, sourceType, inlineOnly, page, perPage, output, collectionIds, domains)
+> TopSourcesResponse getTopSources(projectId, range, from, to, model, collectionId, countryCode, locationId, languageCode, prompt, promptType, brandKind, sort, query, sourceType, inlineOnly, siteKind, ownerType, page, perPage, output, collectionIds, domains)
 
 Top cited sources
 
@@ -666,6 +666,10 @@ async function example() {
     sourceType: sourceType_example,
     // boolean | When true, exclude background source references (position 0) and count visible inline citations (position >= 1) only. (optional)
     inlineOnly: true,
+    // string | Filter by domain site classification (one value or comma-separated list): editorial_publication, community_social, reference_database, organization_site, marketplace_directory, documentation, review_platform, search_portal, mixed, other, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. (optional)
+    siteKind: siteKind_example,
+    // string | Filter by domain owner type (one value or comma-separated list): company, government, academic_research, nonprofit_association, individual_community, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. (optional)
+    ownerType: ownerType_example,
     // number (optional)
     page: 56,
     // number (optional)
@@ -711,6 +715,8 @@ example().catch(console.error);
 | **query** | `string` | Filter domains by case-insensitive partial match | [Optional] [Defaults to `undefined`] |
 | **sourceType** | `owned`, `competitor`, `third_party`, `social_media`, `own_domain`, `ugc`, `background` | Filter by source ownership or classification list (background keeps position-0 unlinked sources only). | [Optional] [Defaults to `undefined`] [Enum: owned, competitor, third_party, social_media, own_domain, ugc, background] |
 | **inlineOnly** | `boolean` | When true, exclude background source references (position 0) and count visible inline citations (position &gt;&#x3D; 1) only. | [Optional] [Defaults to `false`] |
+| **siteKind** | `string` | Filter by domain site classification (one value or comma-separated list): editorial_publication, community_social, reference_database, organization_site, marketplace_directory, documentation, review_platform, search_portal, mixed, other, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] |
+| **ownerType** | `string` | Filter by domain owner type (one value or comma-separated list): company, government, academic_research, nonprofit_association, individual_community, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] |
 | **page** | `number` |  | [Optional] [Defaults to `1`] |
 | **perPage** | `number` |  | [Optional] [Defaults to `20`] |
 | **output** | `flat`, `csv` | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \&#39;flat\&#39; returns the same metadata plus \&#39;columns\&#39; and \&#39;rows\&#39;; \&#39;csv\&#39; returns those rows as text/csv. Errors are always returned as JSON. | [Optional] [Defaults to `undefined`] [Enum: flat, csv] |

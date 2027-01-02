@@ -22,6 +22,10 @@ Name | Type
 `query` | string
 `sourceType` | string
 `inlineOnly` | boolean
+`siteKind` | string
+`ownerType` | string
+`pageKind` | string
+`authorship` | string
 `sentiment` | string
 `contentGap` | string
 
@@ -47,6 +51,10 @@ const example = {
   "query": null,
   "sourceType": null,
   "inlineOnly": null,
+  "siteKind": null,
+  "ownerType": null,
+  "pageKind": null,
+  "authorship": null,
   "sentiment": null,
   "contentGap": null,
 } satisfies CitationIntelligenceFiltersEcho

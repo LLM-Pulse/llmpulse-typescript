@@ -10,6 +10,8 @@ Name | Type
 `sourceId` | number
 `view` | string
 `key` | string
+`siteKind` | string
+`ownerType` | string
 `totalResponses` | number
 `totalCitations` | number
 `citationRate` | number
@@ -21,6 +23,8 @@ Name | Type
 `url` | string
 `urlSha256` | string
 `normalizedUrl` | string
+`pageKind` | string
+`authorship` | string
 `pageCache` | [CitationPageCache](CitationPageCache.md)
 `pageMentions` | [CitationPageMentions](CitationPageMentions.md)
 `domain` | string
@@ -38,6 +42,8 @@ const example = {
   "sourceId": null,
   "view": null,
   "key": null,
+  "siteKind": null,
+  "ownerType": null,
   "totalResponses": null,
   "totalCitations": null,
   "citationRate": null,
@@ -49,6 +55,8 @@ const example = {
   "url": null,
   "urlSha256": null,
   "normalizedUrl": null,
+  "pageKind": null,
+  "authorship": null,
   "pageCache": null,
   "pageMentions": null,
   "domain": null,

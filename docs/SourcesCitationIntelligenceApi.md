@@ -662,7 +662,7 @@ example().catch(console.error);
 
 ## listCitationGroups
 
-> CitationGroupsResponse listCitationGroups(projectId, view, page, perPage, order, direction, model, collectionId, countryCode, locationId, languageCode, prompt, brandKind, from, to, key, includeSeries, query, sourceType, inlineOnly, sentiment, contentGap)
+> CitationGroupsResponse listCitationGroups(projectId, view, page, perPage, order, direction, model, collectionId, countryCode, locationId, languageCode, prompt, brandKind, from, to, key, includeSeries, query, sourceType, inlineOnly, siteKind, ownerType, pageKind, authorship, sentiment, contentGap)
 
 Grouped citation intelligence
 
@@ -726,6 +726,14 @@ async function example() {
     sourceType: sourceType_example,
     // boolean | When true, exclude background source references (position 0) and keep visible inline citations (position >= 1) only. (optional)
     inlineOnly: true,
+    // string | Filter by domain site classification (one value or comma-separated list): editorial_publication, community_social, reference_database, organization_site, marketplace_directory, documentation, review_platform, search_portal, mixed, other, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. (optional)
+    siteKind: siteKind_example,
+    // string | Filter by domain owner type (one value or comma-separated list): company, government, academic_research, nonprofit_association, individual_community, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. (optional)
+    ownerType: ownerType_example,
+    // string | Filter by cited page type (one value or comma-separated list): article_news, blog_opinion_guide, listicle, comparison, discussion_qa_social_post, review, reference_entry, documentation_help, product_service_landing, press_release_newsroom, research_report, listing_ecommerce, video_audio, profile_home, other, unknown (unknown also includes unclassified pages). Any other value returns 422 ERR_INVALID_PARAM. (optional)
+    pageKind: pageKind_example,
+    // string | Filter by cited page authorship (one value or comma-separated list): staff, organization, user_generated, mixed, unknown (unknown also includes unclassified pages). Any other value returns 422 ERR_INVALID_PARAM. (optional)
+    authorship: authorship_example,
     // 'negative' | Keeps the citations of answers with a negative brand sentiment. Needs the Growth plan or above: below it the filter answers 403 ERR_PLAN_REQUIRED. (optional)
     sentiment: sentiment_example,
     // 'mentioned' | 'gap' | mentioned: the cited page mentions your brand. gap: it mentions a competitor but not your brand. Only pages with usable content whose mention analysis has completed for this project match. (optional)
@@ -769,6 +777,10 @@ example().catch(console.error);
 | **query** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **sourceType** | `owned`, `competitor`, `third_party`, `social_media`, `own_domain`, `ugc`, `background` | Filter by source ownership or classification list (background keeps position-0 unlinked sources only). | [Optional] [Defaults to `undefined`] [Enum: owned, competitor, third_party, social_media, own_domain, ugc, background] |
 | **inlineOnly** | `boolean` | When true, exclude background source references (position 0) and keep visible inline citations (position &gt;&#x3D; 1) only. | [Optional] [Defaults to `false`] |
+| **siteKind** | `string` | Filter by domain site classification (one value or comma-separated list): editorial_publication, community_social, reference_database, organization_site, marketplace_directory, documentation, review_platform, search_portal, mixed, other, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] |
+| **ownerType** | `string` | Filter by domain owner type (one value or comma-separated list): company, government, academic_research, nonprofit_association, individual_community, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] |
+| **pageKind** | `string` | Filter by cited page type (one value or comma-separated list): article_news, blog_opinion_guide, listicle, comparison, discussion_qa_social_post, review, reference_entry, documentation_help, product_service_landing, press_release_newsroom, research_report, listing_ecommerce, video_audio, profile_home, other, unknown (unknown also includes unclassified pages). Any other value returns 422 ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] |
+| **authorship** | `string` | Filter by cited page authorship (one value or comma-separated list): staff, organization, user_generated, mixed, unknown (unknown also includes unclassified pages). Any other value returns 422 ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] |
 | **sentiment** | `negative` | Keeps the citations of answers with a negative brand sentiment. Needs the Growth plan or above: below it the filter answers 403 ERR_PLAN_REQUIRED. | [Optional] [Defaults to `undefined`] [Enum: negative] |
 | **contentGap** | `mentioned`, `gap` | mentioned: the cited page mentions your brand. gap: it mentions a competitor but not your brand. Only pages with usable content whose mention analysis has completed for this project match. | [Optional] [Defaults to `undefined`] [Enum: mentioned, gap] |
 
@@ -886,7 +898,7 @@ example().catch(console.error);
 
 ## listSources
 
-> SourcesResponse listSources(projectId, page, perPage, model, collectionId, countryCode, locationId, languageCode, prompt, from, to, sourceType, inlineOnly, mentionFilter, competitors, output, promptType, brandKind, range)
+> SourcesResponse listSources(projectId, page, perPage, model, collectionId, countryCode, locationId, languageCode, prompt, from, to, sourceType, inlineOnly, siteKind, ownerType, pageKind, authorship, mentionFilter, competitors, output, promptType, brandKind, range)
 
 List source URLs
 
@@ -936,6 +948,14 @@ async function example() {
     sourceType: sourceType_example,
     // boolean | When true, exclude background source references (position 0) and return visible inline citations (position >= 1) only. (optional)
     inlineOnly: true,
+    // string | Filter by domain site classification (one value or comma-separated list): editorial_publication, community_social, reference_database, organization_site, marketplace_directory, documentation, review_platform, search_portal, mixed, other, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. (optional)
+    siteKind: siteKind_example,
+    // string | Filter by domain owner type (one value or comma-separated list): company, government, academic_research, nonprofit_association, individual_community, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. (optional)
+    ownerType: ownerType_example,
+    // string | Filter by cited page type (one value or comma-separated list): article_news, blog_opinion_guide, listicle, comparison, discussion_qa_social_post, review, reference_entry, documentation_help, product_service_landing, press_release_newsroom, research_report, listing_ecommerce, video_audio, profile_home, other, unknown (unknown also includes unclassified pages). Any other value returns 422 ERR_INVALID_PARAM. (optional)
+    pageKind: pageKind_example,
+    // string | Filter by cited page authorship (one value or comma-separated list): staff, organization, user_generated, mixed, unknown (unknown also includes unclassified pages). Any other value returns 422 ERR_INVALID_PARAM. (optional)
+    authorship: authorship_example,
     // 'mentions_you' | 'not_mentions_you' | 'mentions_competitor' | 'not_mentions_competitor' | 'you_and_competitor' | 'competitor_not_you' | 'you_not_competitor' | 'no_brands' | Filter by which brands are mentioned, as a two-axis matrix (your brand x competitors): mentions_you / not_mentions_you, mentions_competitor / not_mentions_competitor, and the four combined cells you_and_competitor, competitor_not_you (a rival wins and you are absent), you_not_competitor, no_brands (no tracked brand appears, i.e. open space; on answers, finished answers only). Combine with \'competitors\' to narrow the competitor side to specific rivals; on a negative cell that reads \'none of these\'. On /dimensions/sources it applies to the crawled content of each cited page instead of the answer text. The legacy value \'competitors_only\' is still accepted as an alias of competitor_not_you. (optional)
     mentionFilter: mentionFilter_example,
     // string | Comma-separated competitor IDs (a malformed or unknown ID returns ERR_INVALID_PARAM) (optional)
@@ -980,6 +1000,10 @@ example().catch(console.error);
 | **to** | `Date` | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. | [Optional] [Defaults to `undefined`] |
 | **sourceType** | `owned`, `competitor`, `third_party` | Filter by source ownership. Owned and competitor matching honor the project\&#39;s exact-subdomain setting. Any other value, including a differently cased one, returns ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] [Enum: owned, competitor, third_party] |
 | **inlineOnly** | `boolean` | When true, exclude background source references (position 0) and return visible inline citations (position &gt;&#x3D; 1) only. | [Optional] [Defaults to `false`] |
+| **siteKind** | `string` | Filter by domain site classification (one value or comma-separated list): editorial_publication, community_social, reference_database, organization_site, marketplace_directory, documentation, review_platform, search_portal, mixed, other, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] |
+| **ownerType** | `string` | Filter by domain owner type (one value or comma-separated list): company, government, academic_research, nonprofit_association, individual_community, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] |
+| **pageKind** | `string` | Filter by cited page type (one value or comma-separated list): article_news, blog_opinion_guide, listicle, comparison, discussion_qa_social_post, review, reference_entry, documentation_help, product_service_landing, press_release_newsroom, research_report, listing_ecommerce, video_audio, profile_home, other, unknown (unknown also includes unclassified pages). Any other value returns 422 ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] |
+| **authorship** | `string` | Filter by cited page authorship (one value or comma-separated list): staff, organization, user_generated, mixed, unknown (unknown also includes unclassified pages). Any other value returns 422 ERR_INVALID_PARAM. | [Optional] [Defaults to `undefined`] |
 | **mentionFilter** | `mentions_you`, `not_mentions_you`, `mentions_competitor`, `not_mentions_competitor`, `you_and_competitor`, `competitor_not_you`, `you_not_competitor`, `no_brands` | Filter by which brands are mentioned, as a two-axis matrix (your brand x competitors): mentions_you / not_mentions_you, mentions_competitor / not_mentions_competitor, and the four combined cells you_and_competitor, competitor_not_you (a rival wins and you are absent), you_not_competitor, no_brands (no tracked brand appears, i.e. open space; on answers, finished answers only). Combine with \&#39;competitors\&#39; to narrow the competitor side to specific rivals; on a negative cell that reads \&#39;none of these\&#39;. On /dimensions/sources it applies to the crawled content of each cited page instead of the answer text. The legacy value \&#39;competitors_only\&#39; is still accepted as an alias of competitor_not_you. | [Optional] [Defaults to `undefined`] [Enum: mentions_you, not_mentions_you, mentions_competitor, not_mentions_competitor, you_and_competitor, competitor_not_you, you_not_competitor, no_brands] |
 | **competitors** | `string` | Comma-separated competitor IDs (a malformed or unknown ID returns ERR_INVALID_PARAM) | [Optional] [Defaults to `undefined`] |
 | **output** | `flat`, `csv` | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. \&#39;flat\&#39; returns the same metadata plus \&#39;columns\&#39; and \&#39;rows\&#39;; \&#39;csv\&#39; returns those rows as text/csv. Errors are always returned as JSON. | [Optional] [Defaults to `undefined`] [Enum: flat, csv] |

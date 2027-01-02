@@ -1,7 +1,7 @@
 
 # AiOverviewResultsResponse
 
-How often Google AI Overviews returned a result for the project\'s prompts. A result rate is a percentage (0-100) of the AI Overview runs, 0 when there is none.
+How often Google AI Overviews returned a result for the project\'s prompts. A result rate is a percentage (0-100) of the completed AI Overview runs, 0 when there is none; failed, discarded and unfinished runs are left out.
 
 ## Properties
 

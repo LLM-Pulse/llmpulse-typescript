@@ -24,6 +24,8 @@ Name | Type
 `query` | string
 `sourceType` | string
 `inlineOnly` | boolean
+`siteKind` | string
+`ownerType` | string
 
 ## Example
 
@@ -49,6 +51,8 @@ const example = {
   "query": null,
   "sourceType": null,
   "inlineOnly": null,
+  "siteKind": null,
+  "ownerType": null,
 } satisfies MetricsFiltersEcho
 
 console.log(example)

@@ -7,6 +7,8 @@
 Name | Type
 ------------ | -------------
 `domain` | string
+`siteKind` | string
+`ownerType` | string
 `totalResponses` | number
 `avgVisibility` | number
 `avgMentionRate` | number
@@ -19,6 +21,8 @@ import type { TopSourcesResponseDataInner } from '@llmpulse/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "domain": null,
+  "siteKind": null,
+  "ownerType": null,
   "totalResponses": null,
   "avgVisibility": null,
   "avgMentionRate": null,

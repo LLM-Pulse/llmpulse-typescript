@@ -13,6 +13,10 @@ Name | Type
 `urlSha256` | string
 `position` | number
 `sourceType` | string
+`siteKind` | string
+`ownerType` | string
+`pageKind` | string
+`authorship` | string
 `isGooglePlayLink` | boolean
 `isAppStoreLink` | boolean
 `createdAt` | Date
@@ -31,6 +35,10 @@ const example = {
   "urlSha256": null,
   "position": null,
   "sourceType": null,
+  "siteKind": null,
+  "ownerType": null,
+  "pageKind": null,
+  "authorship": null,
   "isGooglePlayLink": null,
   "isAppStoreLink": null,
   "createdAt": null,
